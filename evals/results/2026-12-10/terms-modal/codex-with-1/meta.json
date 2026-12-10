@@ -1,0 +1,31 @@
+{
+  "id": "terms-modal/codex-with-1",
+  "task": "terms-modal",
+  "agent": "codex",
+  "condition": "with",
+  "rep": 1,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 84,
+  "skillLoaded": true,
+  "referencesRead": [
+    "input-precision.md",
+    "state-continuity.md",
+    "cjk-typography.md"
+  ],
+  "checkerRun": true,
+  "usage": {
+    "input_tokens": 249694,
+    "cached_input_tokens": 234368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2329,
+    "reasoning_output_tokens": 286
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 3,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

@@ -1,0 +1,20 @@
+diff --git a/app.js b/app.js
+index cede15e..f033d5e 100644
+--- a/app.js
++++ b/app.js
+@@ -10,6 +10,15 @@ function appendMessage(text) {
+   messages.scrollTop = messages.scrollHeight;
+ }
+ 
++input.addEventListener('keydown', (event) => {
++  if (event.key !== 'Enter' || event.shiftKey) return;
++  // Safari can report isComposing as false when Enter confirms an IME candidate.
++  if (event.isComposing || event.keyCode === 229) return;
++
++  event.preventDefault();
++  form.requestSubmit();
++});
++
+ form.addEventListener('submit', (event) => {
+   event.preventDefault();
+   const text = input.value.trim();

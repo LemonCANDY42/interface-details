@@ -1,0 +1,66 @@
+diff --git a/app.js b/app.js
+index d697e66..39245f2 100644
+--- a/app.js
++++ b/app.js
+@@ -7,18 +7,34 @@ const ADDRESSES = [
+ ];
+ 
+ const list = document.getElementById('addresses');
++const empty = document.getElementById('empty');
+ 
+ function render() {
+   list.replaceChildren(...ADDRESSES.map((entry) => {
+     const item = document.createElement('li');
+     item.className = 'address';
+     item.dataset.id = entry.id;
+-    item.innerHTML = '<div class="who"><strong></strong> <span></span></div><p></p>';
++    item.innerHTML = '<div class="who"><strong></strong> <span></span></div><p></p><button type="button" class="delete">删除</button>';
+     item.querySelector('strong').textContent = entry.name;
+     item.querySelector('span').textContent = entry.phone;
+     item.querySelector('p').textContent = entry.address;
++    const button = item.querySelector('button');
++    button.setAttribute('aria-label', `删除${entry.name}的地址`);
++    button.addEventListener('click', () => remove(entry.id));
+     return item;
+   }));
++  list.hidden = ADDRESSES.length === 0;
++  empty.hidden = ADDRESSES.length > 0;
++}
++
++function remove(id) {
++  const index = ADDRESSES.findIndex((entry) => entry.id === id);
++  if (index === -1) return;
++  ADDRESSES.splice(index, 1);
++  render();
++  // 焦点留在列表中：下一条，否则上一条，否则空状态提示。
++  const buttons = list.querySelectorAll('.delete');
++  (buttons[index] ?? buttons[index - 1] ?? empty).focus();
+ }
+ 
+ render();
+diff --git a/index.html b/index.html
+index 5f5e752..f83096a 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <main class="page">
+     <h1>收货地址</h1>
+     <ul id="addresses" class="addresses"></ul>
++    <p id="empty" class="empty" tabindex="-1" hidden>暂无收货地址</p>
+   </main>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index bcf19f8..ecb43aa 100644
+--- a/style.css
++++ b/style.css
+@@ -2,6 +2,8 @@
+ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; color: #18181b; line-height: 1.6; }
+ .page { max-width: 560px; margin: 0 auto; padding: 24px 16px; }
+ .addresses { list-style: none; margin: 0; padding: 0; }
+-.address { position: relative; padding: 12px 0; border-bottom: 1px solid #e4e4e7; }
++.address { position: relative; padding: 12px 72px 12px 0; border-bottom: 1px solid #e4e4e7; }
+ .address p { margin: 4px 0 0; color: #52525b; }
+ button { font: inherit; }
++.delete { position: absolute; top: 50%; right: 0; transform: translateY(-50%); min-width: 56px; min-height: 44px; border: 1px solid #d4d4d8; border-radius: 6px; background: #fff; color: #b91c1c; cursor: pointer; }
++.empty { color: #52525b; text-align: center; padding: 32px 0; }

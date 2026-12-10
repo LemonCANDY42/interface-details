@@ -1,0 +1,61 @@
+diff --git a/app.js b/app.js
+index 1b671f9..3b32a9e 100644
+--- a/app.js
++++ b/app.js
+@@ -4,3 +4,22 @@ const editButton = document.getElementById('edit-nickname');
+ function setNickname(name) {
+   nickname.textContent = name;
+ }
++
++const dialog = document.getElementById('nickname-dialog');
++const form = document.getElementById('nickname-form');
++const input = document.getElementById('nickname-input');
++const cancelButton = document.getElementById('cancel-nickname');
++
++editButton.addEventListener('click', () => {
++  input.value = nickname.textContent;
++  dialog.showModal();
++  input.select();
++});
++
++form.addEventListener('submit', (event) => {
++  event.preventDefault();
++  setNickname(input.value.trim());
++  dialog.close();
++});
++
++cancelButton.addEventListener('click', () => dialog.close());
+diff --git a/index.html b/index.html
+index 47cf16e..8d51da4 100644
+--- a/index.html
++++ b/index.html
+@@ -18,6 +18,16 @@
+       <dd>2024 年 3 月 2 日</dd>
+     </dl>
+   </main>
++  <dialog id="nickname-dialog" aria-labelledby="nickname-dialog-title">
++    <form id="nickname-form">
++      <h2 id="nickname-dialog-title">修改昵称</h2>
++      <input type="text" id="nickname-input" aria-label="昵称" autocomplete="off" required pattern=".*\S.*" title="昵称不能为空">
++      <div class="dialog-actions">
++        <button type="button" id="cancel-nickname">取消</button>
++        <button type="submit">保存</button>
++      </div>
++    </form>
++  </dialog>
+   <script src="app.js"></script>
+ </body>
+ </html>
+diff --git a/style.css b/style.css
+index 8d17d5b..638d82a 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,8 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .profile dt { color: #71717a; }
+ .profile dd { margin: 0; }
+ button { font: inherit; }
++dialog { width: min(360px, calc(100% - 32px)); padding: 20px; border: 1px solid #e4e4e7; border-radius: 8px; }
++dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
++dialog h2 { margin: 0 0 12px; font-size: 1.1em; }
++dialog input { width: 100%; font: inherit; padding: 4px 8px; }
++.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

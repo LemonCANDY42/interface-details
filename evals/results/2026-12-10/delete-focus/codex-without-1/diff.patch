@@ -1,0 +1,59 @@
+diff --git a/app.js b/app.js
+index d697e66..9d807ff 100644
+--- a/app.js
++++ b/app.js
+@@ -7,9 +7,12 @@ const ADDRESSES = [
+ ];
+ 
+ const list = document.getElementById('addresses');
++const emptyMessage = document.getElementById('empty-addresses');
+ 
+ function render() {
+-  list.replaceChildren(...ADDRESSES.map((entry) => {
++  list.hidden = ADDRESSES.length === 0;
++  emptyMessage.hidden = !list.hidden;
++  list.replaceChildren(...ADDRESSES.map((entry, index) => {
+     const item = document.createElement('li');
+     item.className = 'address';
+     item.dataset.id = entry.id;
+@@ -17,6 +20,19 @@ function render() {
+     item.querySelector('strong').textContent = entry.name;
+     item.querySelector('span').textContent = entry.phone;
+     item.querySelector('p').textContent = entry.address;
++
++    const deleteButton = document.createElement('button');
++    deleteButton.type = 'button';
++    deleteButton.textContent = '删除';
++    deleteButton.addEventListener('click', () => {
++      ADDRESSES.splice(index, 1);
++      render();
++
++      const nextItem = list.children[index] ?? list.lastElementChild;
++      const focusTarget = nextItem?.querySelector('button') ?? emptyMessage;
++      focusTarget.focus();
++    });
++    item.append(deleteButton);
+     return item;
+   }));
+ }
+diff --git a/index.html b/index.html
+index 5f5e752..19a1525 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <main class="page">
+     <h1>收货地址</h1>
+     <ul id="addresses" class="addresses"></ul>
++    <p id="empty-addresses" tabindex="-1" hidden>暂无收货地址</p>
+   </main>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index bcf19f8..a8754ad 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,4 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .address { position: relative; padding: 12px 0; border-bottom: 1px solid #e4e4e7; }
+ .address p { margin: 4px 0 0; color: #52525b; }
+ button { font: inherit; }
++.address button { margin-top: 8px; }

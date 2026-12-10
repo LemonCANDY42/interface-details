@@ -1,0 +1,28 @@
+{
+  "id": "terms-modal/claude-with-1",
+  "task": "terms-modal",
+  "agent": "claude",
+  "condition": "with",
+  "rep": 1,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 21,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input": 10,
+    "cacheRead": 113882,
+    "cacheWrite": 17304,
+    "output": 2974,
+    "costUsd": 0.11061080000000001,
+    "turns": 9
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 3,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 1
+}

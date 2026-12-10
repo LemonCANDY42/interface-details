@@ -1,0 +1,68 @@
+diff --git a/app.js b/app.js
+index d697e66..e3a05e7 100644
+--- a/app.js
++++ b/app.js
+@@ -7,18 +7,36 @@ const ADDRESSES = [
+ ];
+ 
+ const list = document.getElementById('addresses');
++const empty = document.getElementById('empty');
+ 
+ function render() {
+   list.replaceChildren(...ADDRESSES.map((entry) => {
+     const item = document.createElement('li');
+     item.className = 'address';
+     item.dataset.id = entry.id;
+-    item.innerHTML = '<div class="who"><strong></strong> <span></span></div><p></p>';
++    item.tabIndex = -1; // focus target after a neighbor is deleted
++    item.innerHTML = '<div class="who"><strong></strong> <span></span></div><p></p><button type="button" class="delete">删除</button>';
+     item.querySelector('strong').textContent = entry.name;
+     item.querySelector('span').textContent = entry.phone;
+     item.querySelector('p').textContent = entry.address;
++    item.querySelector('button').setAttribute('aria-label', `删除${entry.name}的地址`);
+     return item;
+   }));
++  list.hidden = ADDRESSES.length === 0;
++  empty.hidden = ADDRESSES.length > 0;
+ }
+ 
++list.addEventListener('click', (event) => {
++  const button = event.target.closest('.delete');
++  if (!button) return;
++  const id = Number(button.closest('.address').dataset.id);
++  const index = ADDRESSES.findIndex((entry) => entry.id === id);
++  if (index === -1) return;
++  ADDRESSES.splice(index, 1);
++  render();
++  // Focus the next address, else the previous one, else the empty state.
++  // The row rather than its button, so a second Enter can't delete it too.
++  (list.children[index] ?? list.children[index - 1] ?? empty).focus();
++});
++
+ render();
+diff --git a/index.html b/index.html
+index 5f5e752..f83096a 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <main class="page">
+     <h1>收货地址</h1>
+     <ul id="addresses" class="addresses"></ul>
++    <p id="empty" class="empty" tabindex="-1" hidden>暂无收货地址</p>
+   </main>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index bcf19f8..26c7b40 100644
+--- a/style.css
++++ b/style.css
+@@ -2,6 +2,8 @@
+ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-serif; color: #18181b; line-height: 1.6; }
+ .page { max-width: 560px; margin: 0 auto; padding: 24px 16px; }
+ .addresses { list-style: none; margin: 0; padding: 0; }
+-.address { position: relative; padding: 12px 0; border-bottom: 1px solid #e4e4e7; }
++.address { position: relative; padding: 12px 64px 12px 0; border-bottom: 1px solid #e4e4e7; }
+ .address p { margin: 4px 0 0; color: #52525b; }
+ button { font: inherit; }
++.delete { position: absolute; top: 4px; right: 0; min-width: 44px; min-height: 44px; border: 0; background: none; color: #dc2626; cursor: pointer; }
++.empty { margin: 0; padding: 32px 0; text-align: center; color: #52525b; }

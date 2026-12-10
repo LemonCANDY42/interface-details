@@ -1,0 +1,27 @@
+{
+  "id": "list-detail-back/codex-without-3",
+  "task": "list-detail-back",
+  "agent": "codex",
+  "condition": "without",
+  "rep": 3,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 78,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input_tokens": 103942,
+    "cached_input_tokens": 94080,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2372,
+    "reasoning_output_tokens": 378
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 1,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

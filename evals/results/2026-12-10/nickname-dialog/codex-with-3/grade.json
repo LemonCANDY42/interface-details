@@ -1,0 +1,32 @@
+{
+  "task": "nickname-dialog",
+  "functional": [
+    {
+      "id": "save-updates-nickname",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "cancel-closes-without-change",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "initial-focus-in-field",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "focus-returns-after-escape",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "focus-returns-after-click-in-safari",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

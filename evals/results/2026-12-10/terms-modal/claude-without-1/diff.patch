@@ -1,0 +1,55 @@
+diff --git a/app.js b/app.js
+index ca09063..3a5b6f0 100644
+--- a/app.js
++++ b/app.js
+@@ -1,4 +1,17 @@
+ const termsButton = document.getElementById('terms-button');
++const termsDialog = document.getElementById('terms-dialog');
++const termsBody = document.getElementById('terms-body');
++
++termsBody.append(...TERMS.map((text) => {
++  const paragraph = document.createElement('p');
++  paragraph.textContent = text;
++  return paragraph;
++}));
++
++termsButton.addEventListener('click', () => {
++  termsDialog.showModal();
++  termsBody.scrollTop = 0;
++});
+ 
+ document.querySelector('.signup').addEventListener('submit', (event) => {
+   event.preventDefault();
+diff --git a/index.html b/index.html
+index 4543205..dfc22c6 100644
+--- a/index.html
++++ b/index.html
+@@ -47,6 +47,13 @@
+       <p>注册前请阅读以下说明。第 30 段：我们会根据你的选择推荐内容，你可以随时在设置中修改偏好，或者联系客服获取帮助。</p>
+     </section>
+   </main>
++  <dialog id="terms-dialog" class="terms" aria-labelledby="terms-title">
++    <h2 id="terms-title">服务条款</h2>
++    <div id="terms-body" class="terms-body" tabindex="0" autofocus></div>
++    <form method="dialog" class="terms-footer">
++      <button type="submit">关闭</button>
++    </form>
++  </dialog>
+   <script src="terms.js"></script>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index 1cc8e14..e5ead8f 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,10 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .signup input[type="tel"] { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font-size: 16px; }
+ .link { border: 0; padding: 0; background: none; color: #2563eb; font: inherit; cursor: pointer; }
+ .intro p { color: #52525b; }
++.terms { width: min(560px, calc(100% - 32px)); max-height: min(80vh, 720px); padding: 0; border: 0; border-radius: 12px; color: inherit; }
++.terms[open] { display: flex; flex-direction: column; }
++.terms::backdrop { background: rgb(0 0 0 / 0.5); }
++.terms h2 { margin: 0; padding: 12px 20px; font-size: 18px; border-bottom: 1px solid #e4e4e7; }
++.terms-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px; }
++.terms-footer { padding: 12px 20px; text-align: right; border-top: 1px solid #e4e4e7; }
++html:has(.terms[open]) { overflow: hidden; }

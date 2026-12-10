@@ -1,0 +1,16 @@
+{
+  "version": "2026.12.0",
+  "files": 4,
+  "chinese": true,
+  "findings": [
+    {
+      "rule": "dialog-return-focus",
+      "tier": "possible",
+      "file": "app.js",
+      "line": 12,
+      "message": "A modal dialog opens here, but nothing in this file returns focus to its opener on close; Safari loses focus when the dialog was opened by click.",
+      "fix": "Store the opener and call opener.focus() in the dialog's close handler.",
+      "reference": "references/state-continuity.md"
+    }
+  ]
+}

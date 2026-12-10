@@ -1,0 +1,27 @@
+{
+  "id": "nickname-dialog/codex-without-2",
+  "task": "nickname-dialog",
+  "agent": "codex",
+  "condition": "without",
+  "rep": 2,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 43,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input_tokens": 93063,
+    "cached_input_tokens": 86400,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1265,
+    "reasoning_output_tokens": 42
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 2,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 1
+}

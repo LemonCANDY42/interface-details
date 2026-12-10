@@ -1,0 +1,63 @@
+diff --git a/app.js b/app.js
+index d697e66..cbab93e 100644
+--- a/app.js
++++ b/app.js
+@@ -7,6 +7,7 @@ const ADDRESSES = [
+ ];
+ 
+ const list = document.getElementById('addresses');
++const empty = document.getElementById('empty');
+ 
+ function render() {
+   list.replaceChildren(...ADDRESSES.map((entry) => {
+@@ -17,8 +18,27 @@ function render() {
+     item.querySelector('strong').textContent = entry.name;
+     item.querySelector('span').textContent = entry.phone;
+     item.querySelector('p').textContent = entry.address;
++    const button = document.createElement('button');
++    button.type = 'button';
++    button.className = 'delete';
++    button.textContent = '删除';
++    button.setAttribute('aria-label', `删除 ${entry.name} 的地址`);
++    button.addEventListener('click', () => remove(entry.id));
++    item.append(button);
+     return item;
+   }));
++  list.hidden = ADDRESSES.length === 0;
++  empty.hidden = ADDRESSES.length > 0;
++}
++
++function remove(id) {
++  const index = ADDRESSES.findIndex((entry) => entry.id === id);
++  if (index === -1) return;
++  ADDRESSES.splice(index, 1);
++  render();
++  // 重新渲染后,把焦点移到相邻地址的删除按钮上,方便键盘操作
++  const buttons = list.querySelectorAll('.delete');
++  (buttons[Math.min(index, buttons.length - 1)] || empty).focus();
+ }
+ 
+ render();
+diff --git a/index.html b/index.html
+index 5f5e752..f83096a 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <main class="page">
+     <h1>收货地址</h1>
+     <ul id="addresses" class="addresses"></ul>
++    <p id="empty" class="empty" tabindex="-1" hidden>暂无收货地址</p>
+   </main>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index bcf19f8..8fc9d1e 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,6 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .address { position: relative; padding: 12px 0; border-bottom: 1px solid #e4e4e7; }
+ .address p { margin: 4px 0 0; color: #52525b; }
+ button { font: inherit; }
++.who, .address p { padding-right: 72px; }
++.delete { position: absolute; top: 12px; right: 0; padding: 2px 12px; border: 1px solid #d4d4d8; border-radius: 6px; background: #fff; color: #dc2626; cursor: pointer; }
++.empty { color: #71717a; text-align: center; padding: 32px 0; }

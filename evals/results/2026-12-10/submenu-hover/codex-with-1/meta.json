@@ -1,0 +1,29 @@
+{
+  "id": "submenu-hover/codex-with-1",
+  "task": "submenu-hover",
+  "agent": "codex",
+  "condition": "with",
+  "rep": 1,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 113,
+  "skillLoaded": true,
+  "referencesRead": [
+    "input-precision.md"
+  ],
+  "checkerRun": true,
+  "usage": {
+    "input_tokens": 170863,
+    "cached_input_tokens": 151424,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4370,
+    "reasoning_output_tokens": 872
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 1,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

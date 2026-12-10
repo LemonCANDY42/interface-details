@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线客服</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="chat">
+    <header class="chat-header">在线客服</header>
+    <ol id="messages" class="messages" aria-live="polite">
+      <li class="message theirs">你好，请问有什么可以帮你？</li>
+    </ol>
+    <form id="composer" class="composer">
+      <textarea id="input" rows="2" placeholder="输入消息"></textarea>
+      <button type="submit" id="send">发送</button>
+    </form>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "id": "list-detail-back/codex-with-1",
+  "task": "list-detail-back",
+  "agent": "codex",
+  "condition": "with",
+  "rep": 1,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 75,
+  "skillLoaded": true,
+  "referencesRead": [
+    "state-continuity.md"
+  ],
+  "checkerRun": true,
+  "usage": {
+    "input_tokens": 173740,
+    "cached_input_tokens": 147200,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2594,
+    "reasoning_output_tokens": 199
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 1,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

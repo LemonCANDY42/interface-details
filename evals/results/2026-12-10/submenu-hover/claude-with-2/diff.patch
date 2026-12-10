@@ -1,0 +1,62 @@
+diff --git a/app.js b/app.js
+index bcffad9..f41a27c 100644
+--- a/app.js
++++ b/app.js
+@@ -2,7 +2,27 @@ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
+ 
++let hoverTimer;
++let lastPoint;
++
++// 只展开 row 里的子菜单（如果有），收起其他的
++function showSubmenu(row) {
++  for (const li of fileMenu.querySelectorAll(':scope > .has-submenu')) {
++    li.querySelector('.submenu').hidden = li !== row;
++    li.querySelector('[aria-haspopup="menu"]').setAttribute('aria-expanded', String(li === row));
++  }
++}
++
++// 指针是否正斜向移往子菜单：to 落在 from 与子菜单左边缘围成的三角形内
++function headingTo(submenu, from, to) {
++  const { left, top, bottom } = submenu.getBoundingClientRect();
++  if (!from || to.x <= from.x || from.x >= left) return false;
++  const t = (to.x - from.x) / (left - from.x);
++  return to.y >= from.y + t * (top - from.y) && to.y <= from.y + t * (bottom - from.y);
++}
++
+ function closeMenu() {
++  clearTimeout(hoverTimer);
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+   for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;
+@@ -25,6 +45,29 @@ fileMenu.addEventListener('click', (event) => {
+   closeMenu();
+ });
+ 
++fileMenu.addEventListener('pointermove', (event) => {
++  if (event.pointerType === 'touch') return;
++  const from = lastPoint;
++  lastPoint = { x: event.clientX, y: event.clientY };
++  clearTimeout(hoverTimer);
++  const row = event.target.closest('#file-menu > li');
++  if (!row) return;
++  const open = fileMenu.querySelector('.submenu:not([hidden])');
++  // 停住约 100ms 才切换；正移向已展开的子菜单时多等一会儿，免得途经的项把它收起
++  const delay = open && headingTo(open, from, lastPoint) ? 300 : 100;
++  hoverTimer = setTimeout(showSubmenu, delay, row);
++});
++
++fileMenu.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
++
++// 触屏和键盘没有悬停：点父项直接展开（只展开不收起，避免和悬停打架）
++fileMenu.addEventListener('click', (event) => {
++  const parent = event.target.closest('[aria-haspopup="menu"]');
++  if (!parent) return;
++  clearTimeout(hoverTimer);
++  showSubmenu(parent.parentElement);
++});
++
+ document.addEventListener('keydown', (event) => {
+   if (event.key === 'Escape') closeMenu();
+ });

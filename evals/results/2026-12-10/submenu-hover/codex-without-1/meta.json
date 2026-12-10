@@ -1,0 +1,27 @@
+{
+  "id": "submenu-hover/codex-without-1",
+  "task": "submenu-hover",
+  "agent": "codex",
+  "condition": "without",
+  "rep": 1,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 44,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input_tokens": 105034,
+    "cached_input_tokens": 90752,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1415,
+    "reasoning_output_tokens": 289
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 0,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

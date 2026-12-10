@@ -1,0 +1,37 @@
+{
+  "task": "terms-modal",
+  "functional": [
+    {
+      "id": "opens-terms",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "escape-closes",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "close-button-closes",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "modal-scroll-does-not-scroll-page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "backdrop-does-not-scroll-page",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "focus-returns-after-escape",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

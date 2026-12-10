@@ -1,0 +1,145 @@
+diff --git a/app.js b/app.js
+index ca80bd7..045418e 100644
+--- a/app.js
++++ b/app.js
+@@ -15,23 +15,114 @@ function loadNote(id) {
+   return new Promise((resolve) => setTimeout(() => resolve({ ...NOTES.find((n) => n.id === Number(id)) }), 150));
+ }
+ 
+-async function renderList() {
+-  app.innerHTML = '<p class="loading">正在加载…</p>';
+-  const notes = await loadNotes();
++let notesCache = null;
++let renderId = 0; // a slow load must not overwrite a newer view
++let listShown = false;
++// Where the list was left. Also kept in the detail entry's state, so it survives a reload there.
++let listScroll = history.state?.listScroll ?? 0;
++let openedId = history.state?.id ?? null;
++
++// The list renders after loading, so the browser can't restore scroll itself.
++history.scrollRestoration = 'manual';
++
++function loadingMessage() {
++  const loading = document.createElement('p');
++  loading.className = 'loading';
++  loading.textContent = '正在加载…';
++  return loading;
++}
++
++async function renderList(token, moveFocus) {
++  document.title = '笔记';
++  if (!notesCache) {
++    app.replaceChildren(loadingMessage());
++    const notes = await loadNotes();
++    if (token !== renderId) return;
++    notesCache = notes;
++  }
+   const list = document.createElement('ul');
+   list.className = 'notes';
+-  for (const note of notes) {
++  for (const note of notesCache) {
+     const item = document.createElement('li');
+     item.className = 'note';
+-    item.dataset.id = note.id;
++    const link = document.createElement('a');
++    link.href = `/item/${note.id}`;
++    link.dataset.id = note.id;
+     const title = document.createElement('h2');
+     title.textContent = note.title;
+     const summary = document.createElement('p');
+     summary.textContent = note.summary;
+-    item.append(title, summary);
++    link.append(title, summary);
++    item.append(link);
+     list.append(item);
+   }
+   app.replaceChildren(list);
++  listShown = true;
++  window.scrollTo(0, listScroll);
++  if (moveFocus) list.querySelector(`a[data-id="${openedId}"]`)?.focus({ preventScroll: true });
++}
++
++async function renderDetail(token, id, moveFocus) {
++  const article = document.createElement('article');
++  article.className = 'detail';
++  const back = document.createElement('a');
++  back.href = '/';
++  back.className = 'back';
++  back.textContent = '返回';
++  const loading = loadingMessage();
++  article.append(back, loading);
++  app.replaceChildren(article);
++  window.scrollTo(0, 0);
++  // Focus must not stay on the removed list link while the note loads.
++  if (moveFocus) back.focus({ preventScroll: true });
++
++  const note = await loadNote(id);
++  if (token !== renderId) return;
++  const title = document.createElement('h1');
++  title.tabIndex = -1;
++  title.textContent = note.title ?? '找不到这条笔记';
++  const summary = document.createElement('p');
++  summary.textContent = note.summary ?? '';
++  loading.replaceWith(title, summary);
++  document.title = note.title ? `${note.title} - 笔记` : title.textContent;
++  if (moveFocus && document.activeElement === back) title.focus({ preventScroll: true });
+ }
+ 
+-renderList();
++// moveFocus is false on first load, where the browser's own focus is right.
++function render(moveFocus) {
++  const token = ++renderId;
++  listShown = false;
++  const match = location.pathname.match(/^\/item\/(\d+)\/?$/);
++  if (match) renderDetail(token, match[1], moveFocus);
++  else renderList(token, moveFocus);
++}
++
++function leaveList() {
++  if (listShown) listScroll = window.scrollY;
++}
++
++app.addEventListener('click', (event) => {
++  const link = event.target.closest('a');
++  // Leave new-tab and other modified clicks to the browser.
++  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++  event.preventDefault();
++
++  if (link.classList.contains('back')) {
++    // If the list is the previous entry, go back to it rather than stacking a new one.
++    if (history.state?.fromList) return history.back();
++    history.pushState(null, '', '/');
++    listScroll = 0;
++  } else {
++    leaveList();
++    openedId = link.dataset.id;
++    history.pushState({ fromList: true, listScroll, id: openedId }, '', link.href);
++  }
++  render(true);
++});
++
++window.addEventListener('popstate', () => {
++  leaveList();
++  render(true);
++});
++
++render(false);
+diff --git a/style.css b/style.css
+index e8195de..992d5a0 100644
+--- a/style.css
++++ b/style.css
+@@ -3,8 +3,13 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .top { position: sticky; top: 0; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e4e4e7; }
+ #app { max-width: 720px; margin: 0 auto; }
+ .notes { list-style: none; margin: 0; padding: 0; }
+-.note { padding: 14px 16px; border-bottom: 1px solid #f4f4f5; cursor: pointer; }
++.note { border-bottom: 1px solid #f4f4f5; }
++.note a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; }
++.note a:focus-visible { outline-offset: -2px; }
+ .note h2 { margin: 0 0 4px; font-size: 17px; }
+ .note p { margin: 0; color: #52525b; }
+ .loading { padding: 16px; color: #71717a; }
+ .detail { padding: 16px; }
++.detail h1 { margin: 12px 0 8px; font-size: 22px; }
++.detail h1:focus { outline: none; }
++.back { display: inline-block; padding: 8px 0; }

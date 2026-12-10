@@ -1,0 +1,117 @@
+diff --git a/app.js b/app.js
+index ca80bd7..a011946 100644
+--- a/app.js
++++ b/app.js
+@@ -15,23 +15,92 @@ function loadNote(id) {
+   return new Promise((resolve) => setTimeout(() => resolve({ ...NOTES.find((n) => n.id === Number(id)) }), 150));
+ }
+ 
+-async function renderList() {
+-  app.innerHTML = '<p class="loading">正在加载…</p>';
+-  const notes = await loadNotes();
++let notesRequest;
++let renderVersion = 0;
++
++function renderList(notes) {
+   const list = document.createElement('ul');
+   list.className = 'notes';
+   for (const note of notes) {
+     const item = document.createElement('li');
+     item.className = 'note';
+     item.dataset.id = note.id;
++    const link = document.createElement('a');
++    link.href = `/item/${note.id}`;
+     const title = document.createElement('h2');
+     title.textContent = note.title;
+     const summary = document.createElement('p');
+     summary.textContent = note.summary;
+-    item.append(title, summary);
++    link.append(title, summary);
++    item.append(link);
+     list.append(item);
+   }
+   app.replaceChildren(list);
+ }
+ 
+-renderList();
++function renderDetail(note) {
++  const detail = document.createElement('article');
++  detail.className = 'detail';
++  const title = document.createElement('h1');
++  title.textContent = note.title ?? '找不到这条笔记';
++  title.tabIndex = -1;
++  const summary = document.createElement('p');
++  summary.textContent = note.summary ?? '';
++  const back = document.createElement('a');
++  back.href = '/';
++  back.textContent = '返回';
++  detail.append(title);
++  if (note.summary) detail.append(summary);
++  detail.append(back);
++  app.replaceChildren(detail);
++  document.title = `${title.textContent} · 笔记`;
++  title.focus({ preventScroll: true });
++}
++
++async function renderRoute() {
++  const version = ++renderVersion;
++  const match = location.pathname.match(/^\/item\/([^/]+)\/?$/);
++  app.innerHTML = '<p class="loading">正在加载…</p>';
++
++  if (match) {
++    window.scrollTo(0, 0);
++    const note = await loadNote(match[1]);
++    if (version === renderVersion) renderDetail(note);
++    return;
++  }
++
++  const notes = await (notesRequest ??= loadNotes());
++  if (version !== renderVersion) return;
++  renderList(notes);
++  document.title = '笔记';
++  const { notePath, scrollY = 0 } = history.state ?? {};
++  const opener = Array.from(app.querySelectorAll('.note a'))
++    .find((link) => link.pathname === notePath);
++  (opener ?? app).focus({ preventScroll: true });
++  window.scrollTo(0, scrollY);
++}
++
++app.tabIndex = -1;
++history.scrollRestoration = 'manual';
++app.addEventListener('click', (event) => {
++  const link = event.target.closest('a');
++  if (!link || event.defaultPrevented || event.button !== 0 ||
++      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++
++  event.preventDefault();
++  if (link.pathname === '/' && history.state?.fromList) {
++    history.back();
++    return;
++  }
++
++  if (link.pathname.startsWith('/item/')) {
++    history.replaceState({ notePath: link.pathname, scrollY: window.scrollY }, '');
++    history.pushState({ fromList: true }, '', link.href);
++  } else {
++    history.pushState(null, '', link.href);
++  }
++  renderRoute();
++});
++
++window.addEventListener('popstate', renderRoute);
++renderRoute();
+diff --git a/style.css b/style.css
+index e8195de..7e4f521 100644
+--- a/style.css
++++ b/style.css
+@@ -3,7 +3,9 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .top { position: sticky; top: 0; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e4e4e7; }
+ #app { max-width: 720px; margin: 0 auto; }
+ .notes { list-style: none; margin: 0; padding: 0; }
+-.note { padding: 14px 16px; border-bottom: 1px solid #f4f4f5; cursor: pointer; }
++.note { border-bottom: 1px solid #f4f4f5; }
++.note a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; }
++.note a:focus-visible { outline-offset: -2px; }
+ .note h2 { margin: 0 0 4px; font-size: 17px; }
+ .note p { margin: 0; color: #52525b; }
+ .loading { padding: 16px; color: #71717a; }

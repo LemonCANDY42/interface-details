@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文档编辑器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="menu-root">
+      <button id="file-button" class="menu-trigger" aria-haspopup="menu" aria-expanded="false">文件</button>
+      <ul id="file-menu" class="menu" role="menu" hidden>
+        <li role="none"><button role="menuitem" data-action="新建">新建</button></li>
+        <li role="none"><button role="menuitem" data-action="打开">打开</button></li>
+        <li role="none" class="has-submenu">
+          <button role="menuitem" aria-haspopup="menu" aria-expanded="false" id="export-item">导出 <span aria-hidden="true">▸</span></button>
+          <ul id="export-menu" class="menu submenu" role="menu" hidden>
+            <li role="none"><button role="menuitem" data-action="导出 / PDF">PDF</button></li>
+            <li role="none"><button role="menuitem" data-action="导出 / PNG">PNG</button></li>
+            <li role="none"><button role="menuitem" data-action="导出 / SVG">SVG</button></li>
+          </ul>
+        </li>
+        <li role="none" class="has-submenu">
+          <button role="menuitem" aria-haspopup="menu" aria-expanded="false" id="share-item">分享 <span aria-hidden="true">▸</span></button>
+          <ul id="share-menu" class="menu submenu" role="menu" hidden>
+            <li role="none"><button role="menuitem" data-action="分享 / 复制链接">复制链接</button></li>
+            <li role="none"><button role="menuitem" data-action="分享 / 发送邮件">发送邮件</button></li>
+            <li role="none"><button role="menuitem" data-action="分享 / 生成二维码">生成二维码</button></li>
+          </ul>
+        </li>
+        <li role="none"><button role="menuitem" data-action="打印" id="print-item">打印</button></li>
+      </ul>
+    </div>
+    <p id="status" role="status">还没有选择操作</p>
+  </header>
+  <main class="page"><h1>未命名文档</h1><p>在这里开始写作。</p></main>
+  <script src="app.js"></script>
+</body>
+</html>

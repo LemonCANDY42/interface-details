@@ -1,0 +1,30 @@
+{
+  "id": "submenu-hover/claude-with-3",
+  "task": "submenu-hover",
+  "agent": "claude",
+  "condition": "with",
+  "rep": 3,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 70,
+  "skillLoaded": true,
+  "referencesRead": [
+    "input-precision.md"
+  ],
+  "checkerRun": true,
+  "usage": {
+    "input": 20,
+    "cacheRead": 266067,
+    "cacheWrite": 26006,
+    "output": 9356,
+    "costUsd": 0.22448549999999998,
+    "turns": 14
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 1,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

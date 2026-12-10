@@ -1,0 +1,30 @@
+{
+  "id": "delete-focus/codex-with-1",
+  "task": "delete-focus",
+  "agent": "codex",
+  "condition": "with",
+  "rep": 1,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 76,
+  "skillLoaded": true,
+  "referencesRead": [
+    "state-continuity.md",
+    "cjk-typography.md"
+  ],
+  "checkerRun": true,
+  "usage": {
+    "input_tokens": 208477,
+    "cached_input_tokens": 177408,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2812,
+    "reasoning_output_tokens": 199
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 3,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

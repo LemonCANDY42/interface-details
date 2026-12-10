@@ -1,0 +1,28 @@
+{
+  "id": "submenu-hover/claude-without-3",
+  "task": "submenu-hover",
+  "agent": "claude",
+  "condition": "without",
+  "rep": 3,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 39,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input": 12,
+    "cacheRead": 130906,
+    "cacheWrite": 13239,
+    "output": 4908,
+    "costUsd": 0.11537240000000001,
+    "turns": 7
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 1,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

@@ -1,0 +1,28 @@
+{
+  "id": "delete-focus/claude-without-3",
+  "task": "delete-focus",
+  "agent": "claude",
+  "condition": "without",
+  "rep": 3,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 25,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input": 12,
+    "cacheRead": 122311,
+    "cacheWrite": 11403,
+    "output": 3472,
+    "costUsd": 0.09283659999999999,
+    "turns": 11
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 3,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

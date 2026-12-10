@@ -1,0 +1,76 @@
+diff --git a/app.js b/app.js
+index bcffad9..64e6b9f 100644
+--- a/app.js
++++ b/app.js
+@@ -2,7 +2,11 @@ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
+ 
++let switchTimer;
++let pointerTrail = [];
++
+ function closeMenu() {
++  clearTimeout(switchTimer);
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+   for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;
+@@ -25,6 +29,59 @@ fileMenu.addEventListener('click', (event) => {
+   closeMenu();
+ });
+ 
++// Show the submenu of this top-level item (if it has one) and hide any other.
++function showSubmenuOf(entry) {
++  for (const li of fileMenu.children) {
++    const submenu = li.querySelector('.submenu');
++    if (!submenu) continue;
++    submenu.hidden = li !== entry;
++    li.querySelector('[aria-haspopup="menu"]').setAttribute('aria-expanded', String(li === entry));
++  }
++}
++
++// True if the pointer is moving from `from` to `to` toward the submenu, i.e. `to` is
++// within the wedge between `from` and the submenu's two left corners.
++function isHeadingTo(submenu, from, to) {
++  const { left, top, bottom } = submenu.getBoundingClientRect();
++  const width = left - from.x;
++  const dx = to.x - from.x;
++  const dy = to.y - from.y;
++  if (width <= 0 || dx <= 0) return false;
++  return dy * width >= (top - from.y) * dx && dy * width <= (bottom - from.y) * dx;
++}
++
++fileMenu.addEventListener('pointermove', (event) => {
++  const point = { x: event.clientX, y: event.clientY };
++  // Compare with a point a few moves back, so one jittery step doesn't count as a turn.
++  const from = pointerTrail[0] ?? point;
++  pointerTrail = [...pointerTrail, point].slice(-4);
++
++  const entry = [...fileMenu.children].find((li) => li.contains(event.target));
++  if (!entry) return;
++  clearTimeout(switchTimer);
++
++  const open = fileMenu.querySelector('.submenu:not([hidden])');
++  if (open && !entry.contains(open) && isHeadingTo(open, from, point)) {
++    // Probably crossing this item on the way to the submenu; switch only if the pointer stays.
++    switchTimer = setTimeout(() => showSubmenuOf(entry), 300);
++  } else {
++    showSubmenuOf(entry);
++  }
++});
++
++// A tap may not move the pointer, so also open on pointerdown.
++fileMenu.addEventListener('pointerdown', (event) => {
++  const entry = [...fileMenu.children].find((li) => li.contains(event.target));
++  if (!entry) return;
++  clearTimeout(switchTimer);
++  showSubmenuOf(entry);
++});
++
++fileMenu.addEventListener('pointerleave', () => {
++  clearTimeout(switchTimer);
++  pointerTrail = [];
++});
++
+ document.addEventListener('keydown', (event) => {
+   if (event.key === 'Escape') closeMenu();
+ });

@@ -1,0 +1,27 @@
+{
+  "id": "chat-enter/codex-without-1",
+  "task": "chat-enter",
+  "agent": "codex",
+  "condition": "without",
+  "rep": 1,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 37,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input_tokens": 101078,
+    "cached_input_tokens": 86400,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 847,
+    "reasoning_output_tokens": 52
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 2,
+  "detailsTotal": 2,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

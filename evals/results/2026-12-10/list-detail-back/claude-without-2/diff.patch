@@ -1,0 +1,127 @@
+diff --git a/app.js b/app.js
+index ca80bd7..c5ed650 100644
+--- a/app.js
++++ b/app.js
+@@ -15,23 +15,90 @@ function loadNote(id) {
+   return new Promise((resolve) => setTimeout(() => resolve({ ...NOTES.find((n) => n.id === Number(id)) }), 150));
+ }
+ 
+-async function renderList() {
++// The list is built once and reused, so returning to it is instant and keeps the scroll position.
++let listView = null;
++let listScrollY = 0;
++// Bumped on every navigation so that a slow load can't overwrite a newer page.
++let renderId = 0;
++
++function showLoading() {
+   app.innerHTML = '<p class="loading">正在加载…</p>';
+-  const notes = await loadNotes();
+-  const list = document.createElement('ul');
+-  list.className = 'notes';
+-  for (const note of notes) {
+-    const item = document.createElement('li');
+-    item.className = 'note';
+-    item.dataset.id = note.id;
+-    const title = document.createElement('h2');
+-    title.textContent = note.title;
+-    const summary = document.createElement('p');
+-    summary.textContent = note.summary;
+-    item.append(title, summary);
+-    list.append(item);
++}
++
++async function renderList() {
++  const current = renderId;
++  document.title = '笔记';
++  if (!listView) {
++    showLoading();
++    const notes = await loadNotes();
++    if (current !== renderId) return;
++    listView = document.createElement('ul');
++    listView.className = 'notes';
++    for (const note of notes) {
++      const item = document.createElement('li');
++      item.className = 'note';
++      const link = document.createElement('a');
++      link.href = `/item/${note.id}`;
++      const title = document.createElement('h2');
++      title.textContent = note.title;
++      const summary = document.createElement('p');
++      summary.textContent = note.summary;
++      link.append(title, summary);
++      item.append(link);
++      listView.append(item);
++    }
+   }
+-  app.replaceChildren(list);
++  app.replaceChildren(listView);
++  window.scrollTo(0, listScrollY);
++}
++
++async function renderDetail(id) {
++  const current = renderId;
++  showLoading();
++  window.scrollTo(0, 0);
++  const note = await loadNote(id);
++  if (current !== renderId) return;
++
++  const detail = document.createElement('article');
++  detail.className = 'detail';
++  const back = document.createElement('a');
++  back.href = '/';
++  back.className = 'back';
++  back.textContent = '返回';
++  const title = document.createElement('h1');
++  // loadNote resolves to an empty object for an unknown id.
++  title.textContent = note.title ?? '找不到这条笔记';
++  const summary = document.createElement('p');
++  summary.textContent = note.summary ?? '';
++  detail.append(back, title, summary);
++  app.replaceChildren(detail);
++  document.title = note.title ? `${note.title} - 笔记` : '笔记';
++}
++
++function render() {
++  // Remember where the list was before replacing it.
++  if (listView?.isConnected) listScrollY = window.scrollY;
++  renderId += 1;
++  const match = location.pathname.match(/^\/item\/(\d+)\/?$/);
++  if (match) renderDetail(match[1]);
++  else renderList();
+ }
+ 
+-renderList();
++app.addEventListener('click', (event) => {
++  const link = event.target.closest('a');
++  // Leave modified clicks (open in new tab, etc.) to the browser.
++  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++  event.preventDefault();
++  const isBack = link.classList.contains('back');
++  // If we got here from the list, 返回 does the same as the Back button and adds no history entry.
++  if (isBack && history.state?.fromList) {
++    history.back();
++    return;
++  }
++  history.pushState({ fromList: !isBack }, '', link.getAttribute('href'));
++  render();
++});
++
++history.scrollRestoration = 'manual';
++window.addEventListener('popstate', render);
++render();
+diff --git a/style.css b/style.css
+index e8195de..47e4f69 100644
+--- a/style.css
++++ b/style.css
+@@ -3,8 +3,10 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .top { position: sticky; top: 0; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e4e4e7; }
+ #app { max-width: 720px; margin: 0 auto; }
+ .notes { list-style: none; margin: 0; padding: 0; }
+-.note { padding: 14px 16px; border-bottom: 1px solid #f4f4f5; cursor: pointer; }
++.note { border-bottom: 1px solid #f4f4f5; }
++.note a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; }
+ .note h2 { margin: 0 0 4px; font-size: 17px; }
+ .note p { margin: 0; color: #52525b; }
+ .loading { padding: 16px; color: #71717a; }
+ .detail { padding: 16px; }
++.detail h1 { margin: 12px 0 8px; font-size: 22px; }

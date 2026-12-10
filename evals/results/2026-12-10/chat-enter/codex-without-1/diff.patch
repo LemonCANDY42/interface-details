@@ -1,0 +1,17 @@
+diff --git a/app.js b/app.js
+index cede15e..de00c1a 100644
+--- a/app.js
++++ b/app.js
+@@ -17,3 +17,12 @@ form.addEventListener('submit', (event) => {
+   appendMessage(text);
+   input.value = '';
+ });
++
++input.addEventListener('keydown', (event) => {
++  if (event.key !== 'Enter' || event.shiftKey) return;
++  // Some browsers report 229 when Enter confirms an IME candidate.
++  if (event.isComposing || event.keyCode === 229) return;
++
++  event.preventDefault();
++  form.requestSubmit();
++});

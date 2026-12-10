@@ -1,0 +1,623 @@
+{
+  "results": "2026-12-10",
+  "agents": {
+    "claude": "Claude Code (Sonnet)",
+    "codex": "Codex (gpt-6.2-sol, medium)"
+  },
+  "overall": {
+    "claude/without": {
+      "runs": 18,
+      "featureDone": 18,
+      "detailsPassed": 36,
+      "detailsTotal": 39,
+      "skillLoaded": 0,
+      "checkerRun": 0,
+      "medianSeconds": 24,
+      "medianToolCalls": 8,
+      "medianOutputTokens": 3050,
+      "totalCostUsd": 1.79,
+      "timeouts": 0
+    },
+    "claude/with": {
+      "runs": 18,
+      "featureDone": 18,
+      "detailsPassed": 39,
+      "detailsTotal": 39,
+      "skillLoaded": 13,
+      "checkerRun": 13,
+      "medianSeconds": 33,
+      "medianToolCalls": 11,
+      "medianOutputTokens": 4332,
+      "totalCostUsd": 2.62,
+      "timeouts": 0
+    },
+    "codex/without": {
+      "runs": 18,
+      "featureDone": 18,
+      "detailsPassed": 32,
+      "detailsTotal": 39,
+      "skillLoaded": 0,
+      "checkerRun": 0,
+      "medianSeconds": 52,
+      "medianToolCalls": 9,
+      "medianOutputTokens": 1415,
+      "totalCostUsd": null,
+      "timeouts": 0
+    },
+    "codex/with": {
+      "runs": 18,
+      "featureDone": 18,
+      "detailsPassed": 39,
+      "detailsTotal": 39,
+      "skillLoaded": 18,
+      "checkerRun": 18,
+      "medianSeconds": 80,
+      "medianToolCalls": 12,
+      "medianOutputTokens": 2660,
+      "totalCostUsd": null,
+      "timeouts": 0
+    }
+  },
+  "byTask": {
+    "chat-enter": {
+      "claude/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 6,
+        "detailsTotal": 6,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 11,
+        "medianToolCalls": 4,
+        "medianOutputTokens": 1123,
+        "totalCostUsd": 0.15,
+        "timeouts": 0
+      },
+      "claude/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 6,
+        "detailsTotal": 6,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 14,
+        "medianToolCalls": 5,
+        "medianOutputTokens": 1185,
+        "totalCostUsd": 0.16,
+        "timeouts": 0
+      },
+      "codex/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 5,
+        "detailsTotal": 6,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 36,
+        "medianToolCalls": 9,
+        "medianOutputTokens": 847,
+        "totalCostUsd": null,
+        "timeouts": 0
+      },
+      "codex/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 6,
+        "detailsTotal": 6,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 40,
+        "medianToolCalls": 8,
+        "medianOutputTokens": 1057,
+        "totalCostUsd": null,
+        "timeouts": 0
+      }
+    },
+    "delete-focus": {
+      "claude/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 24,
+        "medianToolCalls": 10,
+        "medianOutputTokens": 3362,
+        "totalCostUsd": 0.27,
+        "timeouts": 0
+      },
+      "claude/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 29,
+        "medianToolCalls": 13,
+        "medianOutputTokens": 4055,
+        "totalCostUsd": 0.41,
+        "timeouts": 0
+      },
+      "codex/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 45,
+        "medianToolCalls": 10,
+        "medianOutputTokens": 1386,
+        "totalCostUsd": null,
+        "timeouts": 0
+      },
+      "codex/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 76,
+        "medianToolCalls": 13,
+        "medianOutputTokens": 2558,
+        "totalCostUsd": null,
+        "timeouts": 0
+      }
+    },
+    "list-detail-back": {
+      "claude/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 58,
+        "medianToolCalls": 12,
+        "medianOutputTokens": 7121,
+        "totalCostUsd": 0.48,
+        "timeouts": 0
+      },
+      "claude/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 70,
+        "medianToolCalls": 13,
+        "medianOutputTokens": 9045,
+        "totalCostUsd": 0.61,
+        "timeouts": 0
+      },
+      "codex/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 94,
+        "medianToolCalls": 9,
+        "medianOutputTokens": 3732,
+        "totalCostUsd": null,
+        "timeouts": 0
+      },
+      "codex/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 153,
+        "medianToolCalls": 10,
+        "medianOutputTokens": 6329,
+        "totalCostUsd": null,
+        "timeouts": 0
+      }
+    },
+    "nickname-dialog": {
+      "claude/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 6,
+        "detailsTotal": 9,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 21,
+        "medianToolCalls": 8,
+        "medianOutputTokens": 2930,
+        "totalCostUsd": 0.22,
+        "timeouts": 0
+      },
+      "claude/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 33,
+        "medianToolCalls": 13,
+        "medianOutputTokens": 4332,
+        "totalCostUsd": 0.49,
+        "timeouts": 0
+      },
+      "codex/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 6,
+        "detailsTotal": 9,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 43,
+        "medianToolCalls": 8,
+        "medianOutputTokens": 1282,
+        "totalCostUsd": null,
+        "timeouts": 0
+      },
+      "codex/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 73,
+        "medianToolCalls": 11,
+        "medianOutputTokens": 2660,
+        "totalCostUsd": null,
+        "timeouts": 0
+      }
+    },
+    "submenu-hover": {
+      "claude/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 38,
+        "medianToolCalls": 7,
+        "medianOutputTokens": 4829,
+        "totalCostUsd": 0.34,
+        "timeouts": 0
+      },
+      "claude/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 48,
+        "medianToolCalls": 10,
+        "medianOutputTokens": 5209,
+        "totalCostUsd": 0.54,
+        "timeouts": 0
+      },
+      "codex/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 0,
+        "detailsTotal": 3,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 61,
+        "medianToolCalls": 11,
+        "medianOutputTokens": 2159,
+        "totalCostUsd": null,
+        "timeouts": 0
+      },
+      "codex/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 3,
+        "detailsTotal": 3,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 113,
+        "medianToolCalls": 12,
+        "medianOutputTokens": 4370,
+        "totalCostUsd": null,
+        "timeouts": 0
+      }
+    },
+    "terms-modal": {
+      "claude/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 23,
+        "medianToolCalls": 8,
+        "medianOutputTokens": 3050,
+        "totalCostUsd": 0.34,
+        "timeouts": 0
+      },
+      "claude/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 1,
+        "checkerRun": 1,
+        "medianSeconds": 21,
+        "medianToolCalls": 10,
+        "medianOutputTokens": 2974,
+        "totalCostUsd": 0.42,
+        "timeouts": 0
+      },
+      "codex/without": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 0,
+        "checkerRun": 0,
+        "medianSeconds": 90,
+        "medianToolCalls": 9,
+        "medianOutputTokens": 3385,
+        "totalCostUsd": null,
+        "timeouts": 0
+      },
+      "codex/with": {
+        "runs": 3,
+        "featureDone": 3,
+        "detailsPassed": 9,
+        "detailsTotal": 9,
+        "skillLoaded": 3,
+        "checkerRun": 3,
+        "medianSeconds": 84,
+        "medianToolCalls": 14,
+        "medianOutputTokens": 2724,
+        "totalCostUsd": null,
+        "timeouts": 0
+      }
+    }
+  },
+  "byCheck": {
+    "chat-enter / ime-enter-while-composing": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "chat-enter / ime-enter-after-compositionend": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 2,
+        "runs": 3
+      }
+    },
+    "delete-focus / focus-moves-to-next-address": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "delete-focus / focus-moves-to-previous-when-last": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "delete-focus / focus-not-lost-when-list-empties": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "list-detail-back / back-restores-scroll-position": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "nickname-dialog / initial-focus-in-field": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "nickname-dialog / focus-returns-after-escape": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "nickname-dialog / focus-returns-after-click-in-safari": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 0,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 0,
+        "runs": 3
+      }
+    },
+    "submenu-hover / diagonal-move-keeps-submenu": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 0,
+        "runs": 3
+      }
+    },
+    "terms-modal / modal-scroll-does-not-scroll-page": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "terms-modal / backdrop-does-not-scroll-page": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    },
+    "terms-modal / focus-returns-after-escape": {
+      "claude/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "claude/without": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/with": {
+        "passed": 3,
+        "runs": 3
+      },
+      "codex/without": {
+        "passed": 3,
+        "runs": 3
+      }
+    }
+  }
+}

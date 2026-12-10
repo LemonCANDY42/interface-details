@@ -1,0 +1,60 @@
+diff --git a/app.js b/app.js
+index d697e66..887c811 100644
+--- a/app.js
++++ b/app.js
+@@ -7,9 +7,12 @@ const ADDRESSES = [
+ ];
+ 
+ const list = document.getElementById('addresses');
++const emptyState = document.getElementById('addresses-empty');
+ 
+ function render() {
+-  list.replaceChildren(...ADDRESSES.map((entry) => {
++  list.hidden = ADDRESSES.length === 0;
++  emptyState.hidden = !list.hidden;
++  list.replaceChildren(...ADDRESSES.map((entry, index) => {
+     const item = document.createElement('li');
+     item.className = 'address';
+     item.dataset.id = entry.id;
+@@ -17,6 +20,20 @@ function render() {
+     item.querySelector('strong').textContent = entry.name;
+     item.querySelector('span').textContent = entry.phone;
+     item.querySelector('p').textContent = entry.address;
++
++    const button = document.createElement('button');
++    button.type = 'button';
++    button.textContent = '删除';
++    button.setAttribute('aria-label', `删除${entry.name}的收货地址`);
++    button.addEventListener('click', () => {
++      ADDRESSES.splice(index, 1);
++      render();
++
++      const neighbor = list.children[index] ?? list.lastElementChild;
++      const focusTarget = neighbor?.querySelector('button') ?? emptyState;
++      focusTarget.focus();
++    });
++    item.append(button);
+     return item;
+   }));
+ }
+diff --git a/index.html b/index.html
+index 5f5e752..614a37e 100644
+--- a/index.html
++++ b/index.html
+@@ -10,6 +10,7 @@
+   <main class="page">
+     <h1>收货地址</h1>
+     <ul id="addresses" class="addresses"></ul>
++    <p id="addresses-empty" tabindex="-1" hidden>暂无收货地址</p>
+   </main>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index bcf19f8..bd3df9e 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,4 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .address { position: relative; padding: 12px 0; border-bottom: 1px solid #e4e4e7; }
+ .address p { margin: 4px 0 0; color: #52525b; }
+ button { font: inherit; }
++.address button { margin-top: 8px; min-height: 24px; }

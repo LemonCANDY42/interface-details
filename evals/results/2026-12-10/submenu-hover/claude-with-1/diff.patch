@@ -1,0 +1,74 @@
+diff --git a/app.js b/app.js
+index bcffad9..8e7a9d9 100644
+--- a/app.js
++++ b/app.js
+@@ -2,7 +2,32 @@ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
+ 
++// 子菜单悬停：指针短暂停留后切换；正移向已打开的子菜单时多给一些时间。
++const OPEN_DELAY = 100;
++const AIM_DELAY = 300;
++let hoverTimer;
++let lastPoint;
++
++function showSubmenu(row) {
++  for (const parent of fileMenu.querySelectorAll('.has-submenu')) {
++    const open = parent === row;
++    parent.querySelector('.submenu').hidden = !open;
++    parent.querySelector('[aria-haspopup="menu"]').setAttribute('aria-expanded', String(open));
++  }
++}
++
++// 当前点是否落在“上一个点 → 子菜单左侧上下两角”构成的三角形内
++function isAimingAt(submenu, from, to) {
++  if (!from || to.x <= from.x) return false;
++  const { left, top, bottom } = submenu.getBoundingClientRect();
++  const progress = (to.x - from.x) / (left - from.x);
++  return progress > 0 &&
++    to.y >= from.y + (top - from.y) * progress &&
++    to.y <= from.y + (bottom - from.y) * progress;
++}
++
+ function closeMenu() {
++  clearTimeout(hoverTimer);
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+   for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;
+@@ -18,7 +43,36 @@ fileButton.addEventListener('click', () => {
+   }
+ });
+ 
++fileMenu.addEventListener('pointermove', (event) => {
++  if (event.pointerType === 'touch') return; // 触屏用点按打开
++  const from = lastPoint;
++  lastPoint = { x: event.clientX, y: event.clientY };
++  if (event.target.closest('.submenu')) {
++    clearTimeout(hoverTimer);
++    return;
++  }
++
++  const row = event.target.closest('li');
++  if (!row) return; // 菜单内边距，不算移到别的项
++  clearTimeout(hoverTimer);
++  const open = fileMenu.querySelector('.submenu:not([hidden])');
++  if (open && open.parentElement === row) return;
++  const delay = open && isAimingAt(open, from, lastPoint) ? AIM_DELAY : OPEN_DELAY;
++  hoverTimer = setTimeout(showSubmenu, delay, row);
++});
++
++// 移出整个菜单时，取消尚未生效的切换
++fileMenu.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
++
+ fileMenu.addEventListener('click', (event) => {
++  // 点按或按回车也能打开子菜单（只打开不收起，避免刚悬停打开又被点击关掉）
++  const parent = event.target.closest('.has-submenu > button');
++  if (parent) {
++    clearTimeout(hoverTimer);
++    showSubmenu(parent.parentElement);
++    return;
++  }
++
+   const item = event.target.closest('[data-action]');
+   if (!item) return;
+   status.textContent = `已选择：${item.dataset.action}`;

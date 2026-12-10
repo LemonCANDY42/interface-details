@@ -1,0 +1,65 @@
+diff --git a/app.js b/app.js
+index 1b671f9..1a97f11 100644
+--- a/app.js
++++ b/app.js
+@@ -1,6 +1,25 @@
+ const nickname = document.getElementById('nickname');
+ const editButton = document.getElementById('edit-nickname');
++const nicknameDialog = document.getElementById('nickname-dialog');
++const nicknameForm = document.getElementById('nickname-form');
++const nicknameInput = document.getElementById('nickname-input');
++const cancelButton = document.getElementById('cancel-nickname');
+ 
+ function setNickname(name) {
+   nickname.textContent = name;
+ }
++
++editButton.addEventListener('click', () => {
++  nicknameInput.value = nickname.textContent;
++  nicknameDialog.showModal();
++});
++
++nicknameForm.addEventListener('submit', (event) => {
++  event.preventDefault();
++  setNickname(nicknameInput.value);
++  nicknameDialog.close();
++});
++
++cancelButton.addEventListener('click', () => {
++  nicknameDialog.close();
++});
+diff --git a/index.html b/index.html
+index 47cf16e..db634a1 100644
+--- a/index.html
++++ b/index.html
+@@ -18,6 +18,17 @@
+       <dd>2024 年 3 月 2 日</dd>
+     </dl>
+   </main>
++  <dialog id="nickname-dialog" aria-labelledby="nickname-dialog-title">
++    <form id="nickname-form">
++      <h2 id="nickname-dialog-title">编辑昵称</h2>
++      <label for="nickname-input">昵称</label>
++      <input type="text" id="nickname-input" autofocus>
++      <div class="dialog-actions">
++        <button type="submit">保存</button>
++        <button type="button" id="cancel-nickname">取消</button>
++      </div>
++    </form>
++  </dialog>
+   <script src="app.js"></script>
+ </body>
+ </html>
+diff --git a/style.css b/style.css
+index 8d17d5b..6cbb1d0 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,8 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .profile dt { color: #71717a; }
+ .profile dd { margin: 0; }
+ button { font: inherit; }
++#nickname-dialog { width: min(360px, calc(100% - 32px)); padding: 24px; border: 1px solid #d4d4d8; border-radius: 8px; color: inherit; }
++#nickname-dialog::backdrop { background: rgb(0 0 0 / 40%); }
++#nickname-dialog h2 { margin: 0 0 12px; }
++#nickname-input { display: block; width: 100%; font: inherit; }
++.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }

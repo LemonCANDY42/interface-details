@@ -1,0 +1,78 @@
+diff --git a/app.js b/app.js
+index 1b671f9..9764af9 100644
+--- a/app.js
++++ b/app.js
+@@ -1,6 +1,30 @@
+ const nickname = document.getElementById('nickname');
+ const editButton = document.getElementById('edit-nickname');
++const nicknameDialog = document.getElementById('nickname-dialog');
++const nicknameForm = document.getElementById('nickname-form');
++const nicknameInput = document.getElementById('nickname-input');
++const cancelButton = document.getElementById('cancel-nickname');
+ 
+ function setNickname(name) {
+   nickname.textContent = name;
+ }
++
++editButton.addEventListener('click', () => {
++  nicknameInput.value = nickname.textContent;
++  nicknameDialog.showModal();
++});
++
++nicknameInput.addEventListener('keydown', (event) => {
++  if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) {
++    event.preventDefault();
++  }
++});
++
++nicknameForm.addEventListener('submit', (event) => {
++  event.preventDefault();
++  setNickname(nicknameInput.value);
++  nicknameDialog.close();
++});
++
++cancelButton.addEventListener('click', () => nicknameDialog.close());
++nicknameDialog.addEventListener('close', () => editButton.focus());
+diff --git a/index.html b/index.html
+index 47cf16e..8611096 100644
+--- a/index.html
++++ b/index.html
+@@ -18,6 +18,17 @@
+       <dd>2024 年 3 月 2 日</dd>
+     </dl>
+   </main>
++  <dialog id="nickname-dialog" aria-labelledby="nickname-dialog-title">
++    <form id="nickname-form">
++      <h2 id="nickname-dialog-title">编辑昵称</h2>
++      <label for="nickname-input">昵称</label>
++      <input type="text" id="nickname-input" autofocus>
++      <div class="dialog-actions">
++        <button type="button" id="cancel-nickname">取消</button>
++        <button type="submit">保存</button>
++      </div>
++    </form>
++  </dialog>
+   <script src="app.js"></script>
+ </body>
+ </html>
+diff --git a/style.css b/style.css
+index 8d17d5b..966d637 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,16 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .profile dt { color: #71717a; }
+ .profile dd { margin: 0; }
+ button { font: inherit; }
++
++#nickname-dialog {
++  width: min(24rem, calc(100% - 2rem));
++  padding: 1.25rem;
++  border: 1px solid #a1a1aa;
++  border-radius: 0.5rem;
++  color: inherit;
++}
++
++#nickname-dialog::backdrop { background: rgb(0 0 0 / 35%); }
++#nickname-dialog-title { margin: 0 0 1rem; line-height: 1.35; }
++#nickname-input { display: block; width: 100%; padding: 0.375rem 0.5rem; font: inherit; }
++.dialog-actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }

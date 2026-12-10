@@ -1,0 +1,27 @@
+{
+  "id": "terms-modal/codex-without-2",
+  "task": "terms-modal",
+  "agent": "codex",
+  "condition": "without",
+  "rep": 2,
+  "agentLabel": "Codex (gpt-6.2-sol, medium)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 61,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input_tokens": 143936,
+    "cached_input_tokens": 134016,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2129,
+    "reasoning_output_tokens": 322
+  },
+  "functionalPassed": 3,
+  "functionalTotal": 3,
+  "detailsPassed": 3,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

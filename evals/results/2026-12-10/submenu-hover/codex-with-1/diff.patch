@@ -1,0 +1,57 @@
+diff --git a/app.js b/app.js
+index bcffad9..e03015d 100644
+--- a/app.js
++++ b/app.js
+@@ -1,12 +1,50 @@
+ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
++const hoverPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
++const submenuRows = fileMenu.querySelectorAll('.has-submenu');
++let openSubmenuRow = null;
++let submenuTimer;
++
++function showSubmenu(row) {
++  clearTimeout(submenuTimer);
++  openSubmenuRow = row;
++  for (const submenuRow of submenuRows) {
++    const expanded = submenuRow === row;
++    submenuRow.querySelector('.submenu').hidden = !expanded;
++    submenuRow.querySelector('button').setAttribute('aria-expanded', String(expanded));
++  }
++}
++
++function scheduleSubmenu(row) {
++  clearTimeout(submenuTimer);
++  if (row !== openSubmenuRow) {
++    // Give the pointer time to cross into the open submenu before switching rows.
++    submenuTimer = setTimeout(() => showSubmenu(row), 100);
++  }
++}
+ 
+ function closeMenu() {
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+-  for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;
+-  for (const item of fileMenu.querySelectorAll('[aria-haspopup="menu"]')) item.setAttribute('aria-expanded', 'false');
++  showSubmenu(null);
++}
++
++for (const row of fileMenu.children) {
++  const hasSubmenu = row.classList.contains('has-submenu');
++  row.addEventListener('pointerenter', (event) => {
++    if (hoverPointer.matches && event.pointerType !== 'touch') {
++      scheduleSubmenu(hasSubmenu ? row : null);
++    }
++  });
++  row.addEventListener('pointerleave', (event) => {
++    if (hoverPointer.matches && event.pointerType !== 'touch') scheduleSubmenu(null);
++  });
++  if (hasSubmenu) {
++    row.querySelector('button').addEventListener('click', (event) => {
++      if (!hoverPointer.matches || event.pointerType === 'touch') showSubmenu(row);
++    });
++  }
+ }
+ 
+ fileButton.addEventListener('click', () => {

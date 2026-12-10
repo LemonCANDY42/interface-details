@@ -1,0 +1,66 @@
+diff --git a/app.js b/app.js
+index 1b671f9..a2d1946 100644
+--- a/app.js
++++ b/app.js
+@@ -4,3 +4,26 @@ const editButton = document.getElementById('edit-nickname');
+ function setNickname(name) {
+   nickname.textContent = name;
+ }
++
++const dialog = document.getElementById('nickname-dialog');
++const form = document.getElementById('nickname-form');
++const input = document.getElementById('nickname-input');
++const cancelButton = document.getElementById('cancel-nickname');
++
++editButton.addEventListener('click', () => {
++  input.value = nickname.textContent;
++  dialog.showModal();
++  input.select();
++});
++
++// 表单校验通过后才会触发 submit
++form.addEventListener('submit', (event) => {
++  event.preventDefault();
++  setNickname(input.value.trim());
++  dialog.close();
++});
++
++cancelButton.addEventListener('click', () => dialog.close());
++
++// Mac 版 Safari 点击按钮时不会聚焦按钮，需要手动归还焦点
++dialog.addEventListener('close', () => editButton.focus());
+diff --git a/index.html b/index.html
+index 47cf16e..55de131 100644
+--- a/index.html
++++ b/index.html
+@@ -18,6 +18,16 @@
+       <dd>2024 年 3 月 2 日</dd>
+     </dl>
+   </main>
++  <dialog id="nickname-dialog" aria-labelledby="nickname-dialog-title">
++    <form id="nickname-form">
++      <h2 id="nickname-dialog-title">修改昵称</h2>
++      <input type="text" id="nickname-input" aria-labelledby="nickname-dialog-title" required pattern=".*\S.*" title="昵称不能为空" autocomplete="off" autofocus>
++      <div class="actions">
++        <button type="button" id="cancel-nickname">取消</button>
++        <button type="submit">保存</button>
++      </div>
++    </form>
++  </dialog>
+   <script src="app.js"></script>
+ </body>
+ </html>
+diff --git a/style.css b/style.css
+index 8d17d5b..1630ff1 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,9 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .profile dt { color: #71717a; }
+ .profile dd { margin: 0; }
+ button { font: inherit; }
++dialog { width: min(320px, calc(100% - 32px)); padding: 20px; border: 1px solid #e4e4e7; border-radius: 8px; color: inherit; overscroll-behavior: contain; }
++dialog::backdrop { background: rgb(0 0 0 / 0.4); }
++dialog h2 { margin: 0 0 12px; font-size: 1.125rem; }
++dialog input { width: 100%; font: inherit; padding: 4px 8px; }
++.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
++html:has(dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }

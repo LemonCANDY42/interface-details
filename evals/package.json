@@ -1,0 +1,13 @@
+{
+  "name": "interface-details-evals",
+  "private": true,
+  "type": "module",
+  "description": "Agent evals for the interface-details skill: graded with Playwright, not by a model.",
+  "scripts": {
+    "grade": "node grade.mjs",
+    "run": "node run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

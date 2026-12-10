@@ -1,0 +1,41 @@
+diff --git a/app.js b/app.js
+index bcffad9..6144686 100644
+--- a/app.js
++++ b/app.js
+@@ -2,11 +2,22 @@ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
+ 
++function updateSubmenus(activeItem) {
++  for (const item of fileMenu.querySelectorAll('.has-submenu')) {
++    const isOpen = item === activeItem;
++    item.querySelector('.submenu').hidden = !isOpen;
++    item.querySelector('[aria-haspopup="menu"]').setAttribute('aria-expanded', String(isOpen));
++  }
++}
++
+ function closeMenu() {
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+-  for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;
+-  for (const item of fileMenu.querySelectorAll('[aria-haspopup="menu"]')) item.setAttribute('aria-expanded', 'false');
++  updateSubmenus();
++}
++
++for (const item of fileMenu.children) {
++  item.addEventListener('pointerenter', () => updateSubmenus(item));
+ }
+ 
+ fileButton.addEventListener('click', () => {
+diff --git a/style.css b/style.css
+index c965112..f72cf6e 100644
+--- a/style.css
++++ b/style.css
+@@ -11,6 +11,6 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: 36px; padding: 0 10px;
+   border: 0; border-radius: 5px; background: none; font: inherit; text-align: left; }
+ .menu button:hover, .menu button[aria-expanded="true"] { background: #eff6ff; }
+-.submenu { top: -5px; left: 100%; margin: 0 0 0 2px; }
++.submenu { top: -5px; left: 100%; margin: 0; }
+ #status { margin: 0; color: #52525b; }
+ .page { max-width: 720px; margin: 40px auto; padding: 0 16px; line-height: 1.7; }

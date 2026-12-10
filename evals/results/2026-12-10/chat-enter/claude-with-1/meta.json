@@ -1,0 +1,28 @@
+{
+  "id": "chat-enter/claude-with-1",
+  "task": "chat-enter",
+  "agent": "claude",
+  "condition": "with",
+  "rep": 1,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 14,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input": 6,
+    "cacheRead": 55882,
+    "cacheWrite": 7289,
+    "output": 1687,
+    "costUsd": 0.051763699999999996,
+    "turns": 6
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 2,
+  "detailsTotal": 2,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

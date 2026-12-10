@@ -46,6 +46,21 @@ npx github:LemonCANDY42/interface-details check .
 
 用 `--json` 输出机器可读的结果。在那一行或上一行写 `interface-details-ignore <规则编号>` 注释，可以忽略一条结果。
 
+## 评测结果
+
+评测用了 6 个普通的网页功能任务，例如“按回车发送消息”“给地址加删除按钮”。Claude Code（Sonnet）和 Codex（gpt-6.2-sol）在装和不装 skill 两种情况下各跑 3 次，一共 72 次，由 Playwright 判分，不用模型打分。72 次都做出了要求的功能。另有 39 项检查针对任务里没提到的细节：
+
+| | 不装 skill | 装上 skill |
+|---|---|---|
+| Claude Code | 36/39 | 39/39 |
+| Codex | 32/39 | 39/39 |
+
+差别集中在两项：
+- 用鼠标点开的弹窗关闭后，WebKit（Safari 的内核）里的焦点要回到原来的按钮。两个 agent 不装 skill 时 6 次全错，因为它们指望浏览器自己归还焦点，Safari 不会这样做；装上后 6 次全对。
+- Codex 不装 skill 时做的子菜单，鼠标斜着移过去就会收起，3 次全错；装上后 3 次全对。
+
+其余 11 项检查，不装 skill 的 36 次运行里只错了 1 次。装 skill 也有代价：Claude Code 的用时中位数从 24 秒变成 33 秒，Codex 从 52 秒变成 80 秒。任务、判分脚本和每次运行的记录都在 [evals/](evals/)。
+
 ## 安装
 
 ```bash

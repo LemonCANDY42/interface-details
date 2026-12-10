@@ -1,0 +1,17 @@
+diff --git a/app.js b/app.js
+index cede15e..cb730c5 100644
+--- a/app.js
++++ b/app.js
+@@ -17,3 +17,12 @@ form.addEventListener('submit', (event) => {
+   appendMessage(text);
+   input.value = '';
+ });
++
++input.addEventListener('keydown', (event) => {
++  if (event.key !== 'Enter' || event.shiftKey) return;
++  // Enter that confirms an IME candidate (e.g. pinyin) must not send.
++  // Safari reports isComposing as false for that keydown, but keyCode is 229.
++  if (event.isComposing || event.keyCode === 229) return;
++  event.preventDefault();
++  form.requestSubmit();
++});

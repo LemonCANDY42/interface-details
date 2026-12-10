@@ -1,0 +1,94 @@
+diff --git a/app.js b/app.js
+index 1b671f9..37a2d2b 100644
+--- a/app.js
++++ b/app.js
+@@ -1,6 +1,30 @@
+ const nickname = document.getElementById('nickname');
+ const editButton = document.getElementById('edit-nickname');
++const dialog = document.getElementById('nickname-dialog');
++const form = document.getElementById('nickname-form');
++const nicknameInput = document.getElementById('nickname-input');
++const cancelButton = document.getElementById('cancel-nickname');
+ 
+ function setNickname(name) {
+   nickname.textContent = name;
+ }
++
++editButton.addEventListener('click', () => {
++  nicknameInput.value = nickname.textContent;
++  dialog.showModal();
++});
++
++nicknameInput.addEventListener('keydown', (event) => {
++  if (event.key === 'Enter' && (event.isComposing || event.keyCode === 229)) {
++    event.preventDefault();
++  }
++});
++
++form.addEventListener('submit', (event) => {
++  event.preventDefault();
++  setNickname(nicknameInput.value);
++  dialog.close();
++});
++
++cancelButton.addEventListener('click', () => dialog.close());
++dialog.addEventListener('close', () => editButton.focus());
+diff --git a/index.html b/index.html
+index 47cf16e..42c5308 100644
+--- a/index.html
++++ b/index.html
+@@ -18,6 +18,17 @@
+       <dd>2024 年 3 月 2 日</dd>
+     </dl>
+   </main>
++  <dialog id="nickname-dialog" aria-labelledby="nickname-dialog-title">
++    <form id="nickname-form" method="dialog">
++      <h2 id="nickname-dialog-title">修改昵称</h2>
++      <label for="nickname-input">昵称</label>
++      <input id="nickname-input" type="text" autofocus>
++      <div class="dialog-actions">
++        <button type="button" id="cancel-nickname">取消</button>
++        <button type="submit">保存</button>
++      </div>
++    </form>
++  </dialog>
+   <script src="app.js"></script>
+ </body>
+ </html>
+diff --git a/style.css b/style.css
+index 8d17d5b..e0011b8 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,32 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .profile dt { color: #71717a; }
+ .profile dd { margin: 0; }
+ button { font: inherit; }
++
++html { scrollbar-gutter: stable; }
++html:has(#nickname-dialog[open]) { overflow: hidden; }
++
++#nickname-dialog {
++  width: min(24rem, calc(100% - 2rem));
++  padding: 1.25rem;
++  border: 1px solid #71717a;
++  border-radius: 0.5rem;
++  color: inherit;
++  overscroll-behavior: contain;
++}
++
++#nickname-dialog::backdrop { background: rgb(0 0 0 / 40%); }
++#nickname-dialog h2 { margin: 0 0 0.75rem; font-size: 1.25rem; }
++
++#nickname-input {
++  display: block;
++  width: 100%;
++  padding: 0.25rem 0.5rem;
++  font: inherit;
++}
++
++.dialog-actions {
++  display: flex;
++  justify-content: flex-end;
++  gap: 0.5rem;
++  margin-top: 1rem;
++}

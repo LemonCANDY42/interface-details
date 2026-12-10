@@ -1,0 +1,70 @@
+diff --git a/app.js b/app.js
+index bcffad9..884e536 100644
+--- a/app.js
++++ b/app.js
+@@ -2,11 +2,33 @@ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
+ 
++let switchTimer;
++let trail = []; // recent pointer positions, used to tell where the pointer is heading
++
++// Open the submenu of `parent` and close the others; null closes them all.
++function showSubmenu(parent) {
++  clearTimeout(switchTimer);
++  for (const item of fileMenu.querySelectorAll('[aria-haspopup="menu"]')) {
++    item.setAttribute('aria-expanded', String(item === parent));
++    item.nextElementSibling.hidden = item !== parent;
++  }
++}
++
++// True if the movement from `from` to `to` points at the left edge of `submenu`.
++function isHeadingTo(submenu, from, to) {
++  const { left, top, bottom } = submenu.getBoundingClientRect();
++  const dx = to.x - from.x;
++  const width = left - from.x;
++  if (dx <= 0 || width <= 0) return false;
++  const slope = (to.y - from.y) / dx;
++  return slope >= (top - from.y) / width && slope <= (bottom - from.y) / width;
++}
++
+ function closeMenu() {
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+-  for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;
+-  for (const item of fileMenu.querySelectorAll('[aria-haspopup="menu"]')) item.setAttribute('aria-expanded', 'false');
++  showSubmenu(null);
++  trail = [];
+ }
+ 
+ fileButton.addEventListener('click', () => {
+@@ -25,7 +47,28 @@ fileMenu.addEventListener('click', (event) => {
+   closeMenu();
+ });
+ 
+-document.addEventListener('keydown', (event) => {
++fileMenu.addEventListener('pointermove', (event) => {
++  const point = { x: event.clientX, y: event.clientY };
++  const from = trail[0];
++  trail = [...trail, point].slice(-4);
++  clearTimeout(switchTimer);
++
++  if (event.target.closest('.submenu')) return;
++  const item = event.target.closest('[role="menuitem"]');
++  if (!item) return;
++
++  const parent = item.hasAttribute('aria-haspopup') ? item : null;
++  const open = fileMenu.querySelector('.submenu:not([hidden])');
++  // A diagonal path into the open submenu crosses other items, so wait before
++  // switching. If the pointer stops on one of them, the switch still happens.
++  if (open && item !== open.previousElementSibling && from && isHeadingTo(open, from, point)) {
++    switchTimer = setTimeout(showSubmenu, 300, parent);
++  } else {
++    showSubmenu(parent);
++  }
++});
++
++document.addEventListener('keydown',(event) => {
+   if (event.key === 'Escape') closeMenu();
+ });
+ 

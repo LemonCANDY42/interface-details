@@ -1,0 +1,85 @@
+diff --git a/app.js b/app.js
+index ca09063..3c82dc0 100644
+--- a/app.js
++++ b/app.js
+@@ -1,4 +1,21 @@
+ const termsButton = document.getElementById('terms-button');
++const termsDialog = document.getElementById('terms-dialog');
++const termsContent = termsDialog.querySelector('.terms-content');
++
++for (const text of TERMS) {
++  const paragraph = document.createElement('p');
++  paragraph.textContent = text;
++  termsContent.append(paragraph);
++}
++
++termsButton.addEventListener('click', () => {
++  termsDialog.showModal();
++  termsContent.scrollTop = 0;
++});
++
++termsDialog.addEventListener('close', () => {
++  termsButton.focus({ preventScroll: true });
++});
+ 
+ document.querySelector('.signup').addEventListener('submit', (event) => {
+   event.preventDefault();
+diff --git a/index.html b/index.html
+index 4543205..1a75411 100644
+--- a/index.html
++++ b/index.html
+@@ -11,7 +11,7 @@
+     <h1>注册账号</h1>
+     <form class="signup">
+       <label>手机号 <input type="tel" name="phone" autocomplete="tel"></label>
+-      <label class="agree"><input type="checkbox" name="agree"> 我已阅读并同意 <button type="button" id="terms-button" class="link">查看服务条款</button></label>
++      <label class="agree"><input type="checkbox" name="agree"> 我已阅读并同意 <button type="button" id="terms-button" class="link" aria-haspopup="dialog">查看服务条款</button></label>
+       <button type="submit">注册</button>
+     </form>
+     <section class="intro">
+@@ -47,6 +47,13 @@
+       <p>注册前请阅读以下说明。第 30 段：我们会根据你的选择推荐内容，你可以随时在设置中修改偏好，或者联系客服获取帮助。</p>
+     </section>
+   </main>
++  <dialog id="terms-dialog" aria-labelledby="terms-title">
++    <h2 id="terms-title">服务条款</h2>
++    <div class="terms-content" tabindex="0" autofocus></div>
++    <form method="dialog">
++      <button type="submit">关闭</button>
++    </form>
++  </dialog>
+   <script src="terms.js"></script>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index 1cc8e14..d2e9375 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,27 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .signup input[type="tel"] { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font-size: 16px; }
+ .link { border: 0; padding: 0; background: none; color: #2563eb; font: inherit; cursor: pointer; }
+ .intro p { color: #52525b; }
++
++html:has(#terms-dialog[open]) { overflow: hidden; }
++
++#terms-dialog {
++  width: min(600px, calc(100% - 32px));
++  max-height: calc(100% - 32px);
++  padding: 20px;
++  border: 1px solid #d4d4d8;
++  border-radius: 12px;
++  color: inherit;
++}
++
++#terms-dialog[open] {
++  display: grid;
++  grid-template-rows: auto minmax(0, 1fr) auto;
++  gap: 12px;
++}
++
++#terms-dialog::backdrop { background: rgb(0 0 0 / 50%); }
++#terms-title { margin: 0; }
++.terms-content { overflow-y: auto; overscroll-behavior: contain; }
++.terms-content p:first-child { margin-top: 0; }
++.terms-content p:last-child { margin-bottom: 0; }
++#terms-dialog form { justify-self: end; }

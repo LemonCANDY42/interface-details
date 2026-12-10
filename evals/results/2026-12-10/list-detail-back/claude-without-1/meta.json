@@ -1,0 +1,28 @@
+{
+  "id": "list-detail-back/claude-without-1",
+  "task": "list-detail-back",
+  "agent": "claude",
+  "condition": "without",
+  "rep": 1,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 54,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input": 14,
+    "cacheRead": 154606,
+    "cacheWrite": 17448,
+    "output": 6742,
+    "costUsd": 0.15291890000000002,
+    "turns": 13
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 1,
+  "detailsTotal": 1,
+  "checkerCertain": 0,
+  "checkerPossible": 0
+}

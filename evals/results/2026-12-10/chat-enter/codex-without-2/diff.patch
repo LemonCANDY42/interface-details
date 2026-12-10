@@ -1,0 +1,18 @@
+diff --git a/app.js b/app.js
+index cede15e..451e6da 100644
+--- a/app.js
++++ b/app.js
+@@ -10,6 +10,13 @@ function appendMessage(text) {
+   messages.scrollTop = messages.scrollHeight;
+ }
+ 
++input.addEventListener('keydown', (event) => {
++  if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
++
++  event.preventDefault();
++  form.requestSubmit();
++});
++
+ form.addEventListener('submit', (event) => {
+   event.preventDefault();
+   const text = input.value.trim();

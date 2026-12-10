@@ -1,0 +1,122 @@
+diff --git a/app.js b/app.js
+index ca80bd7..985b656 100644
+--- a/app.js
++++ b/app.js
+@@ -15,23 +15,93 @@ function loadNote(id) {
+   return new Promise((resolve) => setTimeout(() => resolve({ ...NOTES.find((n) => n.id === Number(id)) }), 150));
+ }
+ 
+-async function renderList() {
++// The list is built once and reused, so going back shows it at once, where the reader left it.
++let list = null;
++let listScrollY = 0;
++// Counts renders, so a slow load can't overwrite a page the reader has since moved to.
++let renderCount = 0;
++
++function showLoading() {
+   app.innerHTML = '<p class="loading">正在加载…</p>';
+-  const notes = await loadNotes();
+-  const list = document.createElement('ul');
+-  list.className = 'notes';
++}
++
++function buildList(notes) {
++  const ul = document.createElement('ul');
++  ul.className = 'notes';
+   for (const note of notes) {
+     const item = document.createElement('li');
+     item.className = 'note';
+-    item.dataset.id = note.id;
++    const link = document.createElement('a');
++    link.href = `/item/${note.id}`;
+     const title = document.createElement('h2');
+     title.textContent = note.title;
+     const summary = document.createElement('p');
+     summary.textContent = note.summary;
+-    item.append(title, summary);
+-    list.append(item);
++    link.append(title, summary);
++    item.append(link);
++    ul.append(item);
++  }
++  return ul;
++}
++
++async function renderList(current) {
++  document.title = '笔记';
++  if (!list) {
++    showLoading();
++    const notes = await loadNotes();
++    if (current !== renderCount) return;
++    list = buildList(notes);
+   }
+   app.replaceChildren(list);
++  window.scrollTo(0, listScrollY);
++}
++
++async function renderDetail(current, noteId) {
++  document.title = '笔记';
++  showLoading();
++  window.scrollTo(0, 0);
++  const note = await loadNote(noteId);
++  if (current !== renderCount) return;
++
++  const article = document.createElement('article');
++  article.className = 'detail';
++  const back = document.createElement('a');
++  back.href = '/';
++  back.className = 'back';
++  back.textContent = '返回';
++  const title = document.createElement('h1');
++  title.textContent = note.title ?? '笔记不存在';
++  const summary = document.createElement('p');
++  summary.textContent = note.summary ?? '';
++  article.append(back, title, summary);
++  app.replaceChildren(article);
++  document.title = title.textContent;
++}
++
++function render() {
++  if (list?.isConnected) listScrollY = window.scrollY;
++  const current = ++renderCount;
++  const match = location.pathname.match(/^\/item\/(\d+)\/?$/);
++  if (match) renderDetail(current, match[1]);
++  else renderList(current);
+ }
+ 
+-renderList();
++app.addEventListener('click', (event) => {
++  const link = event.target.closest('a');
++  // Leave modified clicks (open in new tab, etc.) to the browser.
++  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
++  event.preventDefault();
++
++  const isBack = link.classList.contains('back');
++  // If the list is the previous history entry, 返回 goes back to it rather than adding another.
++  if (isBack && history.state?.fromList) {
++    history.back();
++    return;
++  }
++  history.pushState({ fromList: !isBack }, '', link.href);
++  render();
++});
++
++window.addEventListener('popstate', render);
++history.scrollRestoration = 'manual';
++render();
+diff --git a/style.css b/style.css
+index e8195de..47e4f69 100644
+--- a/style.css
++++ b/style.css
+@@ -3,8 +3,10 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .top { position: sticky; top: 0; padding: 12px 16px; background: #fff; border-bottom: 1px solid #e4e4e7; }
+ #app { max-width: 720px; margin: 0 auto; }
+ .notes { list-style: none; margin: 0; padding: 0; }
+-.note { padding: 14px 16px; border-bottom: 1px solid #f4f4f5; cursor: pointer; }
++.note { border-bottom: 1px solid #f4f4f5; }
++.note a { display: block; padding: 14px 16px; color: inherit; text-decoration: none; }
+ .note h2 { margin: 0 0 4px; font-size: 17px; }
+ .note p { margin: 0; color: #52525b; }
+ .loading { padding: 16px; color: #71717a; }
+ .detail { padding: 16px; }
++.detail h1 { margin: 12px 0 8px; font-size: 22px; }

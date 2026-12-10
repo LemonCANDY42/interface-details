@@ -1,0 +1,79 @@
+diff --git a/app.js b/app.js
+index bcffad9..f80471b 100644
+--- a/app.js
++++ b/app.js
+@@ -2,7 +2,74 @@ const fileButton = document.getElementById('file-button');
+ const fileMenu = document.getElementById('file-menu');
+ const status = document.getElementById('status');
+ 
++// Submenus. `openItem` is the <li> whose submenu is showing.
++let openItem = null;
++let hoverTimer;
++let pendingItem = null;
++let pendingDelay = 0;
++let lastPoint = null;
++
++function showSubmenu(item) {
++  openItem = item.classList.contains('has-submenu') ? item : null;
++  for (const parent of fileMenu.querySelectorAll('.has-submenu')) {
++    parent.querySelector('.submenu').hidden = parent !== openItem;
++    parent.querySelector('[aria-haspopup="menu"]').setAttribute('aria-expanded', String(parent === openItem));
++  }
++}
++
++function cancelHover() {
++  clearTimeout(hoverTimer);
++  pendingItem = null;
++}
++
++// True if the step from `from` to `to` points at the near edge of the open submenu.
++function headingToSubmenu(from, to) {
++  if (!openItem || !from) return false;
++  const edge = openItem.querySelector('.submenu').getBoundingClientRect();
++  const run = edge.left - from.x;
++  const dx = to.x - from.x;
++  const dy = to.y - from.y;
++  return run > 0 && dx > 0 && dy * run >= (edge.top - from.y) * dx && dy * run <= (edge.bottom - from.y) * dx;
++}
++
++fileMenu.addEventListener('pointermove', (event) => {
++  if (event.pointerType === 'touch') return; // touch opens submenus by tap
++  const from = lastPoint;
++  lastPoint = { x: event.clientX, y: event.clientY };
++  const item = event.target.closest('#file-menu > li');
++  if (!item) return;
++  if (item === openItem) return cancelHover();
++
++  // A short rest before switching; longer while the pointer is on its way to the open submenu.
++  const heading = headingToSubmenu(from, lastPoint);
++  const delay = heading ? 300 : 100;
++  if (!heading && item === pendingItem && delay === pendingDelay) return;
++  cancelHover();
++  pendingItem = item;
++  pendingDelay = delay;
++  hoverTimer = setTimeout(() => {
++    pendingItem = null;
++    showSubmenu(item);
++  }, delay);
++});
++
++fileMenu.addEventListener('pointerleave', () => {
++  cancelHover();
++  lastPoint = null;
++});
++
++// Tap, Enter and Space open a submenu at once. This never toggles, so a click after hovering keeps it open.
++fileMenu.addEventListener('click', (event) => {
++  const parentButton = event.target.closest('[aria-haspopup="menu"]');
++  if (!parentButton) return;
++  cancelHover();
++  showSubmenu(parentButton.parentElement);
++});
++
+ function closeMenu() {
++  cancelHover();
++  openItem = null;
++  lastPoint = null;
+   fileMenu.hidden = true;
+   fileButton.setAttribute('aria-expanded', 'false');
+   for (const submenu of fileMenu.querySelectorAll('.submenu')) submenu.hidden = true;

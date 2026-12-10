@@ -44,6 +44,21 @@ It covers 9 rules: Enter during IME composition, `lang` on `<html>`, `word-break
 
 Use `--json` for machine-readable output. A comment containing `interface-details-ignore <rule-id>` on the line or the line above silences a finding.
 
+## Eval results
+
+Six ordinary web tasks, such as "make Enter send the message" or "add a delete button to each address". Claude Code (Sonnet) and Codex (gpt-6.2-sol) ran each one 3 times with the skill and 3 times without: 72 runs, graded by Playwright, not by a model. The requested feature worked in all 72. 39 checks covered details the prompts didn't mention:
+
+| | Without the skill | With the skill |
+|---|---|---|
+| Claude Code | 36/39 | 39/39 |
+| Codex | 32/39 | 39/39 |
+
+The difference comes from two checks:
+- After a click-opened dialog closes in WebKit (Safari's engine), focus should return to the button that opened it. Without the skill, both agents relied on the browser to do it, which Safari doesn't, and failed 6 of 6; with it, 6 of 6 passed.
+- Without the skill, Codex's submenus collapsed when the pointer moved diagonally toward them (3 of 3); with it, none did.
+
+The other 11 checks were missed once in 36 runs without the skill. The skill costs time: the median run went from 24 to 33 seconds for Claude Code and from 52 to 80 seconds for Codex. Tasks, graders and every run's record are in [evals/](evals/).
+
 ## Install
 
 ```bash

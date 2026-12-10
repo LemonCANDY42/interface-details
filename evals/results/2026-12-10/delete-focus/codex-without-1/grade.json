@@ -1,0 +1,32 @@
+{
+  "task": "delete-focus",
+  "functional": [
+    {
+      "id": "delete-removes-the-right-address",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "empty-state-after-last-delete",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "focus-moves-to-next-address",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "focus-moves-to-previous-when-last",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "focus-not-lost-when-list-empties",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

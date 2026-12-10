@@ -1,0 +1,22 @@
+{
+  "task": "list-detail-back",
+  "functional": [
+    {
+      "id": "opens-detail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "back-returns-to-list",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "back-restores-scroll-position",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

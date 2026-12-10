@@ -1,6 +1,6 @@
 {
   "name": "interface-details",
-  "version": "2026.12.0",
+  "version": "2026.12.1",
   "private": true,
   "description": "Checkable interaction-detail rules for iOS and web UI, as an agent skill.",
   "license": "MIT",

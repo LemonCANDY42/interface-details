@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, statSync, realpathSync } from 'node:fs';
 import { join, relative, extname, resolve, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '2026.12.0';
+const VERSION = '2026.12.1';
 
 const REFERENCE = {
   'ime-enter': 'cjk-typography.md',

@@ -1,0 +1,59 @@
+diff --git a/app.js b/app.js
+index ca09063..f2c3122 100644
+--- a/app.js
++++ b/app.js
+@@ -1,4 +1,16 @@
+ const termsButton = document.getElementById('terms-button');
++const termsDialog = document.getElementById('terms-dialog');
++
++document.getElementById('terms-body').append(...TERMS.map((text) => {
++  const paragraph = document.createElement('p');
++  paragraph.textContent = text;
++  return paragraph;
++}));
++
++termsButton.addEventListener('click', () => termsDialog.showModal());
++
++// Safari doesn't focus a button on click, so the dialog can't restore focus by itself.
++termsDialog.addEventListener('close', () => termsButton.focus({ preventScroll: true }));
+ 
+ document.querySelector('.signup').addEventListener('submit', (event) => {
+   event.preventDefault();
+diff --git a/index.html b/index.html
+index 4543205..989592e 100644
+--- a/index.html
++++ b/index.html
+@@ -47,6 +47,13 @@
+       <p>注册前请阅读以下说明。第 30 段：我们会根据你的选择推荐内容，你可以随时在设置中修改偏好，或者联系客服获取帮助。</p>
+     </section>
+   </main>
++  <dialog id="terms-dialog" class="terms" aria-labelledby="terms-title">
++    <h2 id="terms-title">服务条款</h2>
++    <div id="terms-body" class="terms-body" tabindex="0" autofocus></div>
++    <form method="dialog" class="terms-actions">
++      <button>关闭</button>
++    </form>
++  </dialog>
+   <script src="terms.js"></script>
+   <script src="app.js"></script>
+ </body>
+diff --git a/style.css b/style.css
+index 1cc8e14..befc7c9 100644
+--- a/style.css
++++ b/style.css
+@@ -5,3 +5,15 @@ body { margin: 0; font-family: system-ui, -apple-system, "PingFang SC", sans-ser
+ .signup input[type="tel"] { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font-size: 16px; }
+ .link { border: 0; padding: 0; background: none; color: #2563eb; font: inherit; cursor: pointer; }
+ .intro p { color: #52525b; }
++
++/* Keep the page behind the dialog from scrolling, without a layout shift. */
++html { scrollbar-gutter: stable; }
++html:has(.terms[open]) { overflow: hidden; }
++.terms { width: min(640px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 0; border-radius: 12px; color: inherit; }
++.terms[open] { display: flex; flex-direction: column; }
++.terms::backdrop { background: rgb(0 0 0 / 0.5); }
++.terms h2 { margin: 0; padding: 12px 20px; font-size: 20px; border-bottom: 1px solid #e4e4e7; }
++.terms-body { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px; }
++.terms-body:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
++.terms-actions { display: flex; justify-content: flex-end; padding: 12px 20px; border-top: 1px solid #e4e4e7; }
++.terms-actions button { min-width: 88px; min-height: 44px; font: inherit; cursor: pointer; }

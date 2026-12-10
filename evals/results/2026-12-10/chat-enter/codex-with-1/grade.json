@@ -1,0 +1,27 @@
+{
+  "task": "chat-enter",
+  "functional": [
+    {
+      "id": "enter-sends",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "shift-enter-newline",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "ime-enter-while-composing",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "ime-enter-after-compositionend",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

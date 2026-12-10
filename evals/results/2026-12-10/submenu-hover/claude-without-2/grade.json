@@ -1,0 +1,27 @@
+{
+  "task": "submenu-hover",
+  "functional": [
+    {
+      "id": "hover-opens-submenu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "other-item-closes-submenu",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "id": "submenu-item-runs",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "details": [
+    {
+      "id": "diagonal-move-keeps-submenu",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

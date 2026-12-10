@@ -1,0 +1,28 @@
+{
+  "id": "nickname-dialog/claude-without-3",
+  "task": "nickname-dialog",
+  "agent": "claude",
+  "condition": "without",
+  "rep": 3,
+  "agentLabel": "Claude Code (Sonnet)",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 24,
+  "skillLoaded": false,
+  "referencesRead": [],
+  "checkerRun": false,
+  "usage": {
+    "input": 10,
+    "cacheRead": 96810,
+    "cacheWrite": 10313,
+    "output": 2980,
+    "costUsd": 0.0810027,
+    "turns": 9
+  },
+  "functionalPassed": 2,
+  "functionalTotal": 2,
+  "detailsPassed": 2,
+  "detailsTotal": 3,
+  "checkerCertain": 0,
+  "checkerPossible": 1
+}
