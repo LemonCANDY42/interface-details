@@ -8,13 +8,14 @@ Claude Code、Codex 这类 agent 写界面常在细节上出错：子菜单在�
 
 ## 覆盖的内容
 
-四个部分，共 66 条规则：
+五个部分，共 76 条规则：
 
 | 部分 | 规则举例 |
 |---|---|
 | 输入精度 | 悬停菜单的停留延迟和安全三角区；按下多远才算拖动；弹层滚到底时背后的页面不跟着滚；给小按钮扩大点击区域 |
 | 状态延续 | 关闭弹窗后焦点回到打开它的按钮；删除一项后焦点落到相邻项；返回时停在原来的滚动位置；筛选条件写进 URL |
 | 中文排版 | 中文和英文、数字之间留空格；全角标点；避头尾；拼音输入时回车只选词、不发送；按用户看到的字数计数 |
+| 窗口尺寸和 Mac 触控 | iPhone Duo 展开或合上后，列表还停在原来的位置；按窗口宽度选布局，不看设备类型；半开时文字和按钮避开折叠处；设了 `UIRequiresFullScreen` 的应用在 iOS 27 上照样会被缩放；Mac 上悬停才出现的按钮，用手指点一下也要出现 |
 | AI 交互 | 请求的六种状态分别显示；等待期间按钮要么能停止，要么显示为不可点；点停止会取消服务端请求；流式输出不顶走正在读的内容；按出错代价决定要不要先确认 |
 
 ## 每条规则都能核对
@@ -32,6 +33,8 @@ Claude Code、Codex 这类 agent 写界面常在细节上出错：子菜单在�
 
 规则里提到的浏览器版本都记在 `claims/web-bcd.json`，例如 `text-autospace` 从 Chrome 140、Firefox 145、Safari 18.4 开始支持。CI 在每次提交时拿这些说法和 MDN browser-compat-data 对一遍，每周一再和最新版数据对一遍，对不上就自动开 issue。
 
+iPhone Duo 和 Mac 触控的规则依据 Apple 的开发者文档和人机界面指南，引用的 12 个页面记在 `claims/apple-pages.json`。CI 每周一检查这些页面有没有改动，有改动就自动开 issue，列出需要重新核对的规则。文档没写清楚的地方，比如展开后应用窗口的实际尺寸、半开时折叠区域的位置，我们在 Xcode 27.2 的 iPhone Duo 模拟器上实测过，规则里标为“observed”。实测用的小应用在 `demo/ios/ResizeProbe`。
+
 规则正文用英文写，各家 agent 都能读；skill 的描述里带着中文触发词，中文提问同样能触发它。
 
 ## 检查器
@@ -42,7 +45,7 @@ skill 里带着一个检查器，不需要安装依赖，Node 18 以上就能运
 npx github:LemonCANDY42/interface-details check .
 ```
 
-检查器覆盖 9 条规则：输入法回车、`<html>` 的 `lang`、`word-break: keep-all`、中文字距、半角标点、中英文间距、弹层滚动穿透、SwiftUI 小按钮的点击区域、弹窗关闭后的焦点。结果分两档：“确定”表示代码确实违反了规则，“可能”表示需要人看一眼。出现“确定”的结果时退出码为 1，CI 里可以用它拦下有问题的提交。装了 skill 的 agent 改完界面后会自己运行它。
+检查器覆盖 11 条规则：输入法回车、`<html>` 的 `lang`、`word-break: keep-all`、中文字距、半角标点、中英文间距、弹层滚动穿透、SwiftUI 小按钮的点击区域、弹窗关闭后的焦点、按屏幕尺寸或设备类型决定布局、`UIRequiresFullScreen` 设置。结果分两档：“确定”表示代码确实违反了规则，“可能”表示需要人看一眼。出现“确定”的结果时退出码为 1，CI 里可以用它拦下有问题的提交。装了 skill 的 agent 改完界面后会自己运行它。
 
 用 `--json` 输出机器可读的结果。在那一行或上一行写 `interface-details-ignore <规则编号>` 注释，可以忽略一条结果。
 
@@ -80,6 +83,7 @@ interface-details 只管交互行为，不管视觉风格。agent 会按下表�
 | 加载状态、乐观更新、撤销还是确认、布局偏移 | dualface/craft-skills | `npx skills add dualface/craft-skills` |
 | Apple 平台设计 | dickwu/apple-design-skill | `npx skills add dickwu/apple-design-skill` |
 | SwiftUI 代码 | AvdLee/SwiftUI-Agent-Skill | `npx skills add AvdLee/SwiftUI-Agent-Skill` |
+| 改写读取 `UIScreen.main`、设备类型和横竖屏的代码，让应用适应窗口缩放 | Xcode 27 自带的 app-resizability | `xcrun agent skills export --output-dir <skills 目录>` |
 | 界面文案；中文文案 | content-designer/ux-writing-skill；wwtlitee/natural-chinese-copy-core | `npx skills add content-designer/ux-writing-skill`；`npx skills add wwtlitee/natural-chinese-copy-core` |
 
 interface-details 也能单独使用，不依赖这些 skill。

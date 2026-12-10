@@ -8,11 +8,14 @@ description: >-
   restoration and anchoring, state restoration and URL state, Chinese/CJK
   typography (Chinese–Latin spacing, punctuation, line breaking, IME input),
   and AI interaction (streaming, stop, regenerate, diff review, ghost text,
-  context chips, confirmation by risk). Style-agnostic. Use when building or
-  auditing these, or when a UI loses the user's place, collapses a submenu,
-  sends while the user is typing pinyin, or jumps while streaming.
+  context chips, confirmation by risk), windows that change size (iPhone Duo
+  folding, the fold region, iOS 27 resizing) and touch on the Mac.
+  Style-agnostic. Use when building or auditing these, or when a UI loses the
+  user's place, collapses a submenu, sends while the user is typing pinyin,
+  jumps while streaming, or resets when the device folds.
   Triggers: 悬停菜单, 子菜单收起, 焦点归还, 滚动位置恢复, 滚动穿透, 中文排版,
-  中英文间距, 标点挤压, 避头尾, 输入法回车, 流式输出, 停止生成, AI 交互, 差异审阅.
+  中英文间距, 标点挤压, 避头尾, 输入法回车, 流式输出, 停止生成, AI 交互, 差异审阅,
+  折叠屏, iPhone Duo, Mac 触控.
 ---
 
 # Interface Details
@@ -27,10 +30,11 @@ These are behavior rules, not a visual style. They hold for any look; for art di
    - Focus, scroll position, restoration, URL state, keyboard navigation inside widgets: [references/state-continuity.md](references/state-continuity.md)
    - Chinese text, mixed Chinese–Latin, punctuation, line breaks, IME: [references/cjk-typography.md](references/cjk-typography.md)
    - Chat, streaming, agents, completions, AI-proposed edits: [references/ai-interaction.md](references/ai-interaction.md)
+   - Windows that change size (iPhone Duo, iPad, Mac), the fold, touch on the Mac: [references/windows-and-touch.md](references/windows-and-touch.md)
 3. Every rule has an id (`ime-enter`), what to do, how it fails, how to check it, and a dated source. Cite the id in findings.
 4. **Build mode:** apply the relevant rules before writing the component, then run their checks.
    **Audit mode (default when reviewing):** report, don't edit unless asked. For each finding give the location (`file:line`), the rule id, how it fails (input or state → result), the fix, and whether you confirmed it in code or it needs a device or browser check.
-5. **Run the checker** after changing UI code, and at the start of an audit: `node <this skill's folder>/scripts/check.mjs <project path>` (Node 18+, no install). It checks `ime-enter`, `cjk-lang`, `cjk-no-keep-all`, `cjk-no-tracking`, `cjk-fullwidth-punct`, `cjk-latin-spacing`, `overlay-scroll-containment`, `hit-area-expansion` (SwiftUI) and `dialog-return-focus`. Fix every "certain" finding; look at each "possible" one and fix or suppress it with an `interface-details-ignore <rule-id>` comment. The checker covers only these patterns; the other rules still need their Check steps.
+5. **Run the checker** after changing UI code, and at the start of an audit: `node <this skill's folder>/scripts/check.mjs <project path>` (Node 18+, no install). It checks `ime-enter`, `cjk-lang`, `cjk-no-keep-all`, `cjk-no-tracking`, `cjk-fullwidth-punct`, `cjk-latin-spacing`, `overlay-scroll-containment`, `hit-area-expansion` (SwiftUI), `dialog-return-focus`, `layout-by-window` and `fullscreen-key-ignored`. Fix every "certain" finding; look at each "possible" one and fix or suppress it with an `interface-details-ignore <rule-id>` comment. The checker covers only these patterns; the other rules still need their Check steps.
 
 ## What other skills own
 
@@ -43,6 +47,7 @@ Don't restate their rules. If one is installed and conflicts with this skill, th
 | Loading states, optimistic UI, undo vs confirm, layout shift, tokens | `dualface/craft-skills` (`craft-ui`) |
 | Apple platform design guidance | `dickwu/apple-design-skill` |
 | SwiftUI code | `AvdLee/SwiftUI-Agent-Skill` |
+| Migrating `UIScreen.main`, idiom, orientation and app lifecycle code for resizable scenes | Xcode 27's `app-resizability` agent skill (`xcrun agent skills export`) |
 | Interface copy; Chinese copy | `content-designer/ux-writing-skill`; `wwtlitee/natural-chinese-copy-core` |
 
 ## Platform baseline

@@ -5,7 +5,7 @@ on:
     branches: [main]
   pull_request:
   schedule:
-    - cron: "17 3 * * 1" # Mondays: recheck browser claims against the latest compat data
+    - cron: "17 3 * * 1" # Mondays: recheck browser claims and the Apple pages rules rely on
   workflow_dispatch:
 
 permissions:
@@ -41,4 +41,28 @@ jobs:
               title,
               labels: ['claims'],
               body: `The weekly check against the latest @mdn/browser-compat-data failed: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nUpdate the rule text and claims/web-bcd.json together.`,
+            });
+
+  apple-pages:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - run: npm run apple-pages
+      - name: Open an issue when an Apple page changed
+        if: failure() && github.event_name == 'schedule'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const title = 'An Apple page a rule relies on changed';
+            const open = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'claims' });
+            if (open.data.some(i => i.title === title)) return;
+            await github.rest.issues.create({
+              ...context.repo,
+              title,
+              labels: ['claims'],
+              body: `The weekly check of claims/apple-pages.json found a change: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}\n\nThe log names the page and the rules to recheck. Reread the page, update the rules, then run \`node scripts/check-apple-pages.mjs --update\`.`,
             });

@@ -1,6 +1,6 @@
 {
   "name": "interface-details",
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "private": true,
   "description": "Checkable interaction-detail rules for iOS and web UI, as an agent skill.",
   "license": "MIT",
@@ -11,6 +11,7 @@
   "scripts": {
     "lint": "node scripts/lint.mjs",
     "claims": "node scripts/check-claims.mjs",
+    "apple-pages": "node scripts/check-apple-pages.mjs",
     "test:check": "node --test test/",
     "test": "npm run lint && npm run claims && npm run test:check"
   },

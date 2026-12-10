@@ -8,13 +8,14 @@ Coding agents get the details wrong: a submenu collapses as the pointer moves di
 
 ## What it covers
 
-66 rules in four areas:
+76 rules in five areas:
 
 | Area | Examples |
 |---|---|
 | Input precision | Hover intent and the safe triangle for submenus; how far a press moves before it is a drag; overlays that don't scroll the page behind; larger hit areas for small controls |
 | State continuity | Focus returns to the dialog's opener; focus lands on a neighbor after a delete; Back restores the scroll position; filters live in the URL |
 | Chinese typography | Spacing between Chinese and Latin or digits; full-width punctuation; line-start and line-end prohibitions; Enter during IME composition picks a candidate and never sends; counting characters as the user sees them |
+| Resizing windows and Mac touch | iPhone Duo keeps the list where it was when it opens or closes; the layout follows the window's width, not the device type; text and controls stay off the fold when half open; iOS 27 resizes apps that set `UIRequiresFullScreen`; controls that appear on hover on the Mac also appear on a tap |
 | AI interaction | Six visible request states; no button that looks ready and does nothing; Stop cancels the server request; streaming doesn't move what the user reads; confirmation by the cost of a mistake |
 
 ## Every rule is checkable
@@ -32,6 +33,8 @@ Each rule has four fields: what to do (Do), how it fails (Fails), how to check i
 
 Every browser-version claim (for example, `text-autospace` is supported from Chrome 140, Firefox 145 and Safari 18.4) is recorded in `claims/web-bcd.json`. CI checks them against MDN browser-compat-data on every push, and against its latest release every Monday; a mismatch opens an issue.
 
+The iPhone Duo and Mac touch rules rest on Apple's developer documentation and Human Interface Guidelines; the 12 pages they cite are listed in `claims/apple-pages.json`, and a Monday CI run opens an issue naming the rules to recheck when one changes. Where the docs are silent, such as the window size after the device opens or where the fold sits when half open, the rules report what we observed on the iPhone Duo simulator in Xcode 27.2, marked "observed". The probe app used for that is in `demo/ios/ResizeProbe`.
+
 ## Checker
 
 The skill ships a checker with no dependencies; it runs on Node 18 or later:
@@ -40,7 +43,7 @@ The skill ships a checker with no dependencies; it runs on Node 18 or later:
 npx github:LemonCANDY42/interface-details check .
 ```
 
-It covers 9 rules: Enter during IME composition, `lang` on `<html>`, `word-break: keep-all`, letter-spacing on Chinese, half-width punctuation, Chinese–Latin spacing, scroll chaining from overlays, small SwiftUI tap targets, and focus after a dialog closes. Findings are "certain" (the code breaks the rule) or "possible" (needs a look). It exits 1 on a certain finding, so it can run in CI. An agent with the skill installed runs it after changing UI code.
+It covers 11 rules: Enter during IME composition, `lang` on `<html>`, `word-break: keep-all`, letter-spacing on Chinese, half-width punctuation, Chinese–Latin spacing, scroll chaining from overlays, small SwiftUI tap targets, focus after a dialog closes, layout chosen by screen size or device type, and `UIRequiresFullScreen`. Findings are "certain" (the code breaks the rule) or "possible" (needs a look). It exits 1 on a certain finding, so it can run in CI. An agent with the skill installed runs it after changing UI code.
 
 Use `--json` for machine-readable output. A comment containing `interface-details-ignore <rule-id>` on the line or the line above silences a finding.
 
@@ -78,6 +81,7 @@ interface-details covers interaction behavior, not visual style. The agent hands
 | Loading states, optimistic UI, undo vs confirm, layout shift | dualface/craft-skills | `npx skills add dualface/craft-skills` |
 | Apple platform design | dickwu/apple-design-skill | `npx skills add dickwu/apple-design-skill` |
 | SwiftUI code | AvdLee/SwiftUI-Agent-Skill | `npx skills add AvdLee/SwiftUI-Agent-Skill` |
+| Rewriting `UIScreen.main`, device-type and orientation code for resizable windows | Xcode 27's app-resizability | `xcrun agent skills export --output-dir <skills folder>` |
 | Interface copy; Chinese copy | content-designer/ux-writing-skill; wwtlitee/natural-chinese-copy-core | `npx skills add content-designer/ux-writing-skill`; `npx skills add wwtlitee/natural-chinese-copy-core` |
 
 interface-details works on its own as well.

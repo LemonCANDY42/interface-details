@@ -1,0 +1,120 @@
+{
+  "about": "Apple pages that rules in windows-and-touch.md rely on. scripts/check-apple-pages.mjs hashes each page's content from Apple's JSON endpoint; a weekly CI run opens an issue when one changes. After rereading a changed page and updating the rules, run `node scripts/check-apple-pages.mjs --update`.",
+  "pages": [
+    {
+      "title": "HIG: Designing for iPhone Duo",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo",
+      "json": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-iphone-duo.json",
+      "rules": [
+        "resize-keeps-place",
+        "layout-by-window",
+        "fold-clear",
+        "hinge-for-input",
+        "bar-item-title-and-symbol"
+      ],
+      "sha256": "545296e622fc41310b906ebd1a3b2053f0c7cf5679ca158c129dde0082fb880c"
+    },
+    {
+      "title": "Preparing your app for iPhone Duo",
+      "url": "https://developer.apple.com/documentation/technologyoverviews/preparing-your-app-for-iphone-duo",
+      "json": "https://developer.apple.com/tutorials/data/documentation/technologyoverviews/preparing-your-app-for-iphone-duo.json",
+      "rules": [
+        "layout-by-window",
+        "safe-area-any-edge"
+      ],
+      "sha256": "7dc7118578ee2b0a9421990d8dd3c0c3c8024b58a9b0a745acd544594b70ce8a"
+    },
+    {
+      "title": "UIView.ReservedRegion",
+      "url": "https://developer.apple.com/documentation/uikit/uiview/reservedregion",
+      "json": "https://developer.apple.com/tutorials/data/documentation/uikit/uiview/reservedregion.json",
+      "rules": [
+        "fold-clear"
+      ],
+      "sha256": "4a0a129ef2b2138f85e14e2518b6542a05e74e088abee2c8e0385a3b27044492"
+    },
+    {
+      "title": "SwiftUI ReservedRegion",
+      "url": "https://developer.apple.com/documentation/swiftui/reservedregion",
+      "json": "https://developer.apple.com/tutorials/data/documentation/swiftui/reservedregion.json",
+      "rules": [
+        "fold-clear"
+      ],
+      "sha256": "24d3bf7429a1f0e113ba256ba89c63280294a029fa47800739775f76de499623"
+    },
+    {
+      "title": "UIHingeInteraction",
+      "url": "https://developer.apple.com/documentation/uikit/uihingeinteraction",
+      "json": "https://developer.apple.com/tutorials/data/documentation/uikit/uihingeinteraction.json",
+      "rules": [
+        "hinge-for-input"
+      ],
+      "sha256": "7104b4beb52ae66c09f5e6e142f4b3b77e8e73e72cc45c89933f406233d1a253"
+    },
+    {
+      "title": "TN3192: Migrating your app from the deprecated UIRequiresFullScreen key",
+      "url": "https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key",
+      "json": "https://developer.apple.com/tutorials/data/documentation/technotes/tn3192-Migrating-your-app-from-the-deprecated-UIRequiresFullScreen-key.json",
+      "rules": [
+        "fullscreen-key-ignored"
+      ],
+      "sha256": "83adb9f097b1ab4a83292abd4afdde9d7fc3867f26de7c3e684161b6a833070f"
+    },
+    {
+      "title": "HIG: Pointing devices",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices",
+      "json": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/pointing-devices.json",
+      "rules": [
+        "mac-touch-reveal"
+      ],
+      "sha256": "da7d3f8cb24b221f0532e7f1b3bd1446880da7dcdad46183c752c264c190518c"
+    },
+    {
+      "title": "HIG: Gestures",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/gestures",
+      "json": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/gestures.json",
+      "rules": [
+        "mac-touch-reveal",
+        "mac-touch-targets"
+      ],
+      "sha256": "565e512c1f11740a4a745fa447b9c92dabfba6ddd668fc86ace948278243015d"
+    },
+    {
+      "title": "HIG: Designing for macOS",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/designing-for-macos",
+      "json": "https://developer.apple.com/tutorials/data/design/human-interface-guidelines/designing-for-macos.json",
+      "rules": [
+        "mac-touch-targets"
+      ],
+      "sha256": "af4d33fd83b7a960f6524dd43af9aee0b639f9384f93d645c5f54e482d0650a6"
+    },
+    {
+      "title": "TN3212: Adopting gesture recognizers for Sidecar touch support",
+      "url": "https://developer.apple.com/documentation/technotes/tn3212-adopting-gesture-recognizers-for-sidecar-touch-support",
+      "json": "https://developer.apple.com/tutorials/data/documentation/technotes/tn3212-adopting-gesture-recognizers-for-sidecar-touch-support.json",
+      "rules": [
+        "mac-touch-gestures"
+      ],
+      "sha256": "0c9b0804183d737dba89c6e3379dbaafb6220e949448bdba62d26b5cd3ec41e5"
+    },
+    {
+      "title": "NSGestureRecognizer.allowedTouchTypes",
+      "url": "https://developer.apple.com/documentation/appkit/nsgesturerecognizer/allowedtouchtypes",
+      "json": "https://developer.apple.com/tutorials/data/documentation/appkit/nsgesturerecognizer/allowedtouchtypes.json",
+      "rules": [
+        "mac-touch-gestures"
+      ],
+      "sha256": "6f6561815872f48abe97d42d3710fea06f8ca45011fd426aa3c4e20857f1ac1f"
+    },
+    {
+      "title": "SwiftUI GestureInputKinds",
+      "url": "https://developer.apple.com/documentation/swiftui/gestureinputkinds",
+      "json": "https://developer.apple.com/tutorials/data/documentation/swiftui/gestureinputkinds.json",
+      "rules": [
+        "mac-touch-gestures"
+      ],
+      "sha256": "65e35f3f4f74d112abe78ddd68938ce5b044ec564e2b71bc3506a83a3a9fa87e"
+    }
+  ],
+  "checked": "2026-12-10"
+}

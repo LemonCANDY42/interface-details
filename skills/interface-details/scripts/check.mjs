@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, statSync, realpathSync } from 'node:fs';
 import { join, relative, extname, resolve, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const VERSION = '2026.12.1';
+const VERSION = '2026.12.2';
 
 const REFERENCE = {
   'ime-enter': 'cjk-typography.md',
@@ -23,6 +23,8 @@ const REFERENCE = {
   'overlay-scroll-containment': 'input-precision.md',
   'hit-area-expansion': 'input-precision.md',
   'dialog-return-focus': 'state-continuity.md',
+  'layout-by-window': 'windows-and-touch.md',
+  'fullscreen-key-ignored': 'windows-and-touch.md',
 };
 
 const SKIP_DIRS = new Set([
@@ -96,6 +98,8 @@ function kindOf(file) {
   if (STYLE_EXT.has(ext)) return 'style';
   if (HTML_EXT.has(ext)) return 'html';
   if (ext === '.swift') return 'swift';
+  if (ext === '.m' || ext === '.mm') return 'objc';
+  if (ext === '.plist' || ext === '.pbxproj' || ext === '.xcconfig' || /(^|[\\/])project\.ya?ml$/i.test(file)) return 'appconfig';
   if (ext === '.xcstrings') return 'xcstrings';
   if (LOCALE_EXT.has(ext) && isZhPath(file)) return 'locale';
   return null;
@@ -381,6 +385,38 @@ function checkSwiftHitArea(ctx) {
   });
 }
 
+// Layout read from the screen or the device type, not the window (iPhone Duo, iPad Split View).
+const SCREEN_BOUNDS_RE = /\bUIScreen\.main\.(bounds|nativeBounds)\b|\[\s*UIScreen\s+mainScreen\s*\]\s*\.?\s*(bounds|nativeBounds)\b|\[\[\s*UIScreen\s+mainScreen\s*\]\s*(bounds|nativeBounds)\s*\]/;
+const IDIOM_RE = /userInterfaceIdiom\s*[!=]=\s*\.?(pad|phone)\b|\.(pad|phone)\s*[!=]=\s*[\w.]*userInterfaceIdiom\b|UI_USER_INTERFACE_IDIOM\s*\(\s*\)|case\s+\.(pad|phone)\s*:/;
+
+function checkLayoutByWindow(ctx) {
+  const { kind, lines, add } = ctx;
+  if (kind !== 'swift' && kind !== 'objc') return;
+  lines.forEach((l, i) => {
+    if (isCommentLine(l)) return;
+    if (SCREEN_BOUNDS_RE.test(l)) {
+      add('layout-by-window', 'certain', i + 1, 'Layout reads the screen size; the window is smaller than the screen in iPad Split View and on iPhone Duo, and the screen changes when the device folds.',
+        "Use the view's or window scene's bounds, GeometryReader, or the size class.");
+    } else if (IDIOM_RE.test(l) && !/case\s+\.(pad|phone)\s*:/.test(l) || (/case\s+\.(pad|phone)\s*:/.test(l) && /userInterfaceIdiom/.test(lines.slice(Math.max(0, i - 4), i).join('\n')))) {
+      add('layout-by-window', 'possible', i + 1, "Code branches on the device type; if this chooses a layout, iPhone Duo's inner screen gets the phone layout at tablet width.",
+        'Choose the layout from horizontalSizeClass or the container width; keep the idiom check only for behavior that really depends on the device.');
+    }
+  });
+}
+
+const FULLSCREEN_KEY_RE = /<key>\s*UIRequiresFullScreen\s*<\/key>\s*<true\s*\/>|\bINFOPLIST_KEY_UIRequiresFullScreen\s*[=:]\s*"?(YES|true)\b|\bUIRequiresFullScreen\s*:\s*(YES|true)\b/i;
+
+function checkFullScreenKey(ctx) {
+  const { kind, text, add } = ctx;
+  if (kind !== 'appconfig' || !text.includes('UIRequiresFullScreen')) return;
+  if (text.includes('UIRequiresFullScreenIgnoredStartingWithVersion')) return;
+  const m = text.match(FULLSCREEN_KEY_RE);
+  if (!m) return;
+  add('fullscreen-key-ignored', 'possible', lineAt(text, m.index),
+    'UIRequiresFullScreen is set; built with the iOS 27 SDK the app is resized anyway (iPad, iPhone Duo), so layouts that assume one size will break.',
+    'Make the layouts handle resizing and check them, then remove the key (TN3192).');
+}
+
 function checkDialogFocus(ctx) {
   const { kind, text, add } = ctx;
   if (kind !== 'script' && kind !== 'html') return;
@@ -432,6 +468,8 @@ export function check(paths, { rules = null } = {}) {
     if (traits.chinese) checkChineseStrings(ctx, stats);
     checkOverlayScroll(ctx);
     checkSwiftHitArea(ctx);
+    checkLayoutByWindow(ctx);
+    checkFullScreenKey(ctx);
     checkDialogFocus(ctx);
   }
   if (traits.chinese) finishSpacing(stats, traits, addAt);

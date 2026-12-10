@@ -137,6 +137,56 @@ h2 { letter-spacing: 0; }
     'src/Sheet.tsx': `export const Sheet = () => <div className="fixed inset-0 overflow-y-auto bg-white">…</div>;
 export const Ok = () => <div className="fixed inset-0 overflow-y-auto overscroll-contain">…</div>;`,
   }, ['overlay-scroll-containment:possible']],
+  ['layout-by-window: SwiftUI layout from the screen width', {
+    'App/Grid.swift': `struct Grid: View {
+  var body: some View {
+    let columns = UIScreen.main.bounds.width > 700 ? 3 : 1
+    return Text("\\(columns)")
+  }
+}`,
+  }, ['layout-by-window:certain']],
+  ['layout-by-window: Objective-C screen bounds', {
+    'App/Layout.m': `CGFloat width = [UIScreen mainScreen].bounds.size.width;`,
+  }, ['layout-by-window:certain']],
+  ['layout-by-window: idiom check is only possible', {
+    'App/Split.swift': `let wide = UIDevice.current.userInterfaceIdiom == .pad`,
+  }, ['layout-by-window:possible']],
+  ['layout-by-window: switch on the idiom', {
+    'App/Split.swift': `switch traitCollection.userInterfaceIdiom {
+case .pad: return 2
+default: return 1
+}`,
+  }, ['layout-by-window:possible']],
+  ['layout-by-window: size class and screen scale are fine', {
+    'App/Split.swift': `@Environment(\\.horizontalSizeClass) var sizeClass
+let wide = sizeClass == .regular
+let scale = traitCollection.displayScale`,
+  }, []],
+  ['layout-by-window: suppressed idiom check', {
+    'App/Split.swift': `// interface-details-ignore layout-by-window: haptics differ by device
+let pad = UIDevice.current.userInterfaceIdiom == .pad`,
+  }, []],
+  ['fullscreen-key-ignored: Info.plist opts out of resizing', {
+    'App/Info.plist': `<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+  <key>UIRequiresFullScreen</key>
+  <true/>
+</dict></plist>`,
+  }, ['fullscreen-key-ignored:possible']],
+  ['fullscreen-key-ignored: build setting in the project file', {
+    'App.xcodeproj/project.pbxproj': `\t\t\t\tINFOPLIST_KEY_UIRequiresFullScreen = YES;`,
+  }, ['fullscreen-key-ignored:possible']],
+  ['fullscreen-key-ignored: XcodeGen project.yml', {
+    'project.yml': `targets:
+  App:
+    settings:
+      base:
+        INFOPLIST_KEY_UIRequiresFullScreen: YES`,
+  }, ['fullscreen-key-ignored:possible']],
+  ['fullscreen-key-ignored: key false, or migration key set', {
+    'A/Info.plist': `<key>UIRequiresFullScreen</key>\n<false/>`,
+    'B/Info.plist': `<key>UIRequiresFullScreen</key>\n<true/>\n<key>UIRequiresFullScreenIgnoredStartingWithVersion</key>\n<string>28</string>`,
+  }, []],
   ['hit-area-expansion: small SwiftUI button without contentShape', {
     'App/Toolbar.swift': `Button(action: close) {
     Image(systemName: "xmark")
