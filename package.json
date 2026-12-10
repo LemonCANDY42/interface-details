@@ -1,0 +1,17 @@
+{
+  "name": "interface-details",
+  "version": "2026.12.0",
+  "private": true,
+  "description": "Checkable interaction-detail rules for iOS and web UI, as an agent skill.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "claims": "node scripts/check-claims.mjs",
+    "test": "npm run lint && npm run claims"
+  },
+  "devDependencies": {
+    "@mdn/browser-compat-data": "8.1.12"
+  }
+}

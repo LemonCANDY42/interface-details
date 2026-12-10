@@ -1,0 +1,15 @@
+interface-details
+Copyright (c) 2026 Kenny Zhou. Licensed under the MIT License (see LICENSE).
+
+The rules in this repository are written in our own words. They cite public
+sources (W3C specifications, MDN browser-compat-data, browser bug trackers,
+library documentation and Apple developer documentation) by name and link only;
+no text from those sources is reproduced.
+
+This project contains no text or artwork from Apple's Human Interface
+Guidelines and is not affiliated with, sponsored by, or endorsed by Apple Inc.
+Apple, iPhone, iPad, iOS, iPadOS, macOS, Safari and SwiftUI are trademarks of
+Apple Inc., used here only to name the platforms the rules apply to.
+
+Browser support data comes from MDN browser-compat-data
+(https://github.com/mdn/browser-compat-data), licensed CC0 1.0.

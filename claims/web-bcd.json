@@ -1,0 +1,77 @@
+{
+  "$comment": "Browser-version claims made in the references. Each `text` must appear verbatim in `file`, under rule `rule`. `expect` is checked against MDN browser-compat-data: a version string is the first release with support, false means no support. mode \"any\" counts partial implementations; \"full\" counts only full ones. Flagged, prefixed and renamed implementations never count.",
+  "claims": [
+    {
+      "rule": "overlay-scroll-containment",
+      "file": "skills/interface-details/references/input-precision.md",
+      "text": "in Chrome before 144 and Firefox before 150, `overscroll-behavior` has no effect when the overlay's content doesn't overflow",
+      "key": "css.properties.overscroll-behavior",
+      "mode": "full",
+      "expect": { "chrome": "144", "firefox": "150", "safari": false }
+    },
+    {
+      "rule": "haptics",
+      "file": "skills/interface-details/references/input-precision.md",
+      "text": "the web has no Vibration API in Safari",
+      "key": "api.Navigator.vibrate",
+      "mode": "any",
+      "expect": { "safari": false, "safari_ios": false }
+    },
+    {
+      "rule": "insert-above-anchoring",
+      "file": "skills/interface-details/references/state-continuity.md",
+      "text": "Chrome 56, Firefox 66, Safari 27",
+      "key": "css.properties.overflow-anchor",
+      "mode": "any",
+      "expect": { "chrome": "56", "firefox": "66", "safari": "27" }
+    },
+    {
+      "rule": "cjk-latin-spacing",
+      "file": "skills/interface-details/references/cjk-typography.md",
+      "text": "Chrome 140, Firefox 145, Safari 18.4",
+      "key": "css.properties.text-autospace",
+      "mode": "any",
+      "expect": { "chrome": "140", "firefox": "145", "safari": "18.4" }
+    },
+    {
+      "rule": "cjk-punct-compression",
+      "file": "skills/interface-details/references/cjk-typography.md",
+      "text": "`text-spacing-trim` works only in Chromium (123+)",
+      "key": "css.properties.text-spacing-trim",
+      "mode": "any",
+      "expect": { "chrome": "123", "firefox": false, "safari": false }
+    },
+    {
+      "rule": "cjk-punct-compression",
+      "file": "skills/interface-details/references/cjk-typography.md",
+      "text": "`hanging-punctuation` works only in Safari",
+      "key": "css.properties.hanging-punctuation",
+      "mode": "any",
+      "expect": { "chrome": false, "firefox": false, "safari": "10" }
+    },
+    {
+      "rule": "cjk-orphans",
+      "file": "skills/interface-details/references/cjk-typography.md",
+      "text": "Chrome 114, Firefox 121, Safari 17.5",
+      "key": "css.properties.text-wrap.balance",
+      "mode": "any",
+      "expect": { "chrome": "114", "firefox": "121", "safari": "17.5" }
+    },
+    {
+      "rule": "cjk-orphans",
+      "file": "skills/interface-details/references/cjk-typography.md",
+      "text": "Chrome 117, Safari 26, not Firefox",
+      "key": "css.properties.text-wrap.pretty",
+      "mode": "any",
+      "expect": { "chrome": "117", "firefox": false, "safari": "26" }
+    },
+    {
+      "rule": "ime-enter",
+      "file": "skills/interface-details/references/cjk-typography.md",
+      "text": "Safari can deliver the confirming Enter with `isComposing` already false",
+      "key": "api.KeyboardEvent.isComposing",
+      "mode": "full",
+      "expect": { "chrome": "56", "firefox": "31", "safari": false }
+    }
+  ]
+}
