@@ -34,6 +34,18 @@ Claude Code、Codex 这类 agent 写界面常在细节上出错：子菜单在�
 
 规则正文用英文写，各家 agent 都能读；skill 的描述里带着中文触发词，中文提问同样能触发它。
 
+## 检查器
+
+skill 里带着一个检查器，不需要安装依赖，Node 18 以上就能运行：
+
+```bash
+npx github:LemonCANDY42/interface-details check .
+```
+
+检查器覆盖 9 条规则：输入法回车、`<html>` 的 `lang`、`word-break: keep-all`、中文字距、半角标点、中英文间距、弹层滚动穿透、SwiftUI 小按钮的点击区域、弹窗关闭后的焦点。结果分两档：“确定”表示代码确实违反了规则，“可能”表示需要人看一眼。出现“确定”的结果时退出码为 1，CI 里可以用它拦下有问题的提交。装了 skill 的 agent 改完界面后会自己运行它。
+
+用 `--json` 输出机器可读的结果。在那一行或上一行写 `interface-details-ignore <规则编号>` 注释，可以忽略一条结果。
+
 ## 安装
 
 ```bash
@@ -66,7 +78,7 @@ interface-details 也能单独使用，不依赖这些 skill。
 
 - 每条规则保留 Do、Fails、Check、Source 四项，Source 末尾写核对日期。
 - 改了浏览器版本的规则，要同步改 `claims/web-bcd.json`。
-- 提交前运行 `npm test`，检查规则格式、SKILL.md 的长度和链接，并核对浏览器版本。
+- 提交前运行 `npm test`，检查规则格式、SKILL.md 的长度和链接，核对浏览器版本，并运行检查器的测试。
 
 版本号按日期打，例如 `2026.12.0`。
 

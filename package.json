@@ -5,13 +5,22 @@
   "description": "Checkable interaction-detail rules for iOS and web UI, as an agent skill.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "lint": "node scripts/lint.mjs",
     "claims": "node scripts/check-claims.mjs",
-    "test": "npm run lint && npm run claims"
+    "test:check": "node --test test/",
+    "test": "npm run lint && npm run claims && npm run test:check"
   },
   "devDependencies": {
     "@mdn/browser-compat-data": "8.1.12"
-  }
+  },
+  "bin": {
+    "interface-details": "skills/interface-details/scripts/check.mjs"
+  },
+  "files": [
+    "skills/interface-details"
+  ]
 }

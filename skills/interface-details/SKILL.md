@@ -30,6 +30,7 @@ These are behavior rules, not a visual style. They hold for any look; for art di
 3. Every rule has an id (`ime-enter`), what to do, how it fails, how to check it, and a dated source. Cite the id in findings.
 4. **Build mode:** apply the relevant rules before writing the component, then run their checks.
    **Audit mode (default when reviewing):** report, don't edit unless asked. For each finding give the location (`file:line`), the rule id, how it fails (input or state → result), the fix, and whether you confirmed it in code or it needs a device or browser check.
+5. **Run the checker** after changing UI code, and at the start of an audit: `node <this skill's folder>/scripts/check.mjs <project path>` (Node 18+, no install). It checks `ime-enter`, `cjk-lang`, `cjk-no-keep-all`, `cjk-no-tracking`, `cjk-fullwidth-punct`, `cjk-latin-spacing`, `overlay-scroll-containment`, `hit-area-expansion` (SwiftUI) and `dialog-return-focus`. Fix every "certain" finding; look at each "possible" one and fix or suppress it with an `interface-details-ignore <rule-id>` comment. The checker covers only these patterns; the other rules still need their Check steps.
 
 ## What other skills own
 

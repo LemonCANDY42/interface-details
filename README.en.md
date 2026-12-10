@@ -32,6 +32,18 @@ Each rule has four fields: what to do (Do), how it fails (Fails), how to check i
 
 Every browser-version claim (for example, `text-autospace` is supported from Chrome 140, Firefox 145 and Safari 18.4) is recorded in `claims/web-bcd.json`. CI checks them against MDN browser-compat-data on every push, and against its latest release every Monday; a mismatch opens an issue.
 
+## Checker
+
+The skill ships a checker with no dependencies; it runs on Node 18 or later:
+
+```bash
+npx github:LemonCANDY42/interface-details check .
+```
+
+It covers 9 rules: Enter during IME composition, `lang` on `<html>`, `word-break: keep-all`, letter-spacing on Chinese, half-width punctuation, Chinese–Latin spacing, scroll chaining from overlays, small SwiftUI tap targets, and focus after a dialog closes. Findings are "certain" (the code breaks the rule) or "possible" (needs a look). It exits 1 on a certain finding, so it can run in CI. An agent with the skill installed runs it after changing UI code.
+
+Use `--json` for machine-readable output. A comment containing `interface-details-ignore <rule-id>` on the line or the line above silences a finding.
+
 ## Install
 
 ```bash
@@ -64,7 +76,7 @@ interface-details works on its own as well.
 
 - Keep the four fields, and end Source with the date you checked it.
 - When a rule's browser versions change, update `claims/web-bcd.json` in the same commit.
-- Run `npm test` before committing: it checks the rule format, SKILL.md's length and links, and the browser claims.
+- Run `npm test` before committing: it checks the rule format, SKILL.md's length and links, the browser claims, and the checker's tests.
 
 Versions are dated, for example `2026.12.0`.
 

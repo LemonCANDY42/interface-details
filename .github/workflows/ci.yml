@@ -27,6 +27,7 @@ jobs:
         run: npm install --no-save @mdn/browser-compat-data@latest
       - run: npm run lint
       - run: npm run claims
+      - run: npm run test:check
       - name: Open an issue when browser support changed
         if: failure() && github.event_name == 'schedule'
         uses: actions/github-script@v9
